@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Holding Annahas — Cierre Q2 2026</title>
 <style>
 :root{
@@ -13,61 +14,93 @@
   --card:#FFFFFF;
 }
 *{box-sizing:border-box;}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;}
+html,body{margin:0;padding:0;width:100%;height:100%;}
+body{background:var(--paper);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;}
 .shell{display:grid;grid-template-columns:260px 1fr;min-height:100vh;}
 header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-end;
-  border-bottom:2px solid var(--navy-deep);padding:24px 32px 16px;flex-wrap:wrap;gap:10px;}
-.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:11px;color:var(--ink-soft);font-weight:600;}
-h1{font-family:Georgia,'Times New Roman',serif;font-size:26px;margin:4px 0 0;color:var(--navy-deep);font-weight:normal;}
-.period{text-align:right;color:var(--ink-soft);font-size:12.5px;line-height:1.5;}
-.period strong{color:var(--ink);}
-nav{background:var(--navy-deep);padding:20px 0;display:flex;flex-direction:column;}
-nav .navlabel{color:rgba(255,255,255,.55);font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:0 20px;margin-bottom:8px;}
-.navitem{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;color:#fff;cursor:pointer;font-size:13.5px;border-left:3px solid transparent;}
+  border-bottom:2px solid var(--navy-deep);padding:20px 20px 12px;flex-wrap:wrap;gap:10px;}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:10px;color:var(--ink-soft);font-weight:600;}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:22px;margin:3px 0 0;color:var(--navy-deep);font-weight:normal;}
+.period{text-align:right;color:var(--ink-soft);font-size:11px;line-height:1.4;}
+.menu-toggle{display:none;background:var(--navy-deep);color:#fff;border:none;padding:8px 14px;font-size:18px;cursor:pointer;border-radius:4px;}
+nav{background:var(--navy-deep);padding:20px 0;display:flex;flex-direction:column;overflow-y:auto;}
+nav .navlabel{color:rgba(255,255,255,.55);font-size:10px;text-transform:uppercase;letter-spacing:.08em;padding:0 14px;margin-bottom:6px;}
+.navitem{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;color:#fff;cursor:pointer;font-size:13px;border-left:3px solid transparent;}
 .navitem:hover{background:rgba(255,255,255,.06);}
 .navitem.active{background:rgba(255,255,255,.1);border-left-color:#fff;font-weight:600;}
-.navitem .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-left:8px;}
+.navitem .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-left:6px;}
 .dot.ok{background:#6FBE8F;} .dot.warn{background:#E8AE5C;}
-.navfoot{margin-top:auto;padding:14px 20px;border-top:1px solid rgba(255,255,255,.12);}
+.navfoot{margin-top:auto;padding:12px 14px;border-top:1px solid rgba(255,255,255,.12);}
 .navfoot button{width:100%;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2);
-  border-radius:4px;padding:7px 0;font-size:12px;margin-bottom:6px;cursor:pointer;}
-.navfoot button:hover{background:rgba(255,255,255,.16);}
-.navfoot input[type=file]{display:none;}
-main{padding:28px 32px;}
+  border-radius:4px;padding:6px 0;font-size:11px;margin-bottom:5px;cursor:pointer;}
+main{padding:20px 18px;}
 .view{display:none;} .view.active{display:block;}
-.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;}
-.kpi .label{font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-soft);}
-.kpi .value{font-family:Georgia,serif;font-size:24px;margin-top:6px;color:var(--navy-deep);}
-.kpi .sub{font-size:11.5px;color:var(--ink-soft);margin-top:3px;}
-.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin-bottom:20px;}
-.card h3{margin:0 0 12px;font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-soft);font-weight:600;}
-table{width:100%;border-collapse:collapse;font-size:13px;}
-th{background:var(--navy-deep);color:#fff;font-weight:500;font-size:11.5px;text-transform:uppercase;
-   letter-spacing:.03em;padding:9px 10px;text-align:left;}
-td{padding:9px 10px;border-bottom:1px solid var(--line);}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:18px;}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:12px 14px;}
+.kpi .label{font-size:9px;text-transform:uppercase;color:var(--ink-soft);}
+.kpi .value{font-family:Georgia,serif;font-size:20px;margin-top:5px;color:var(--navy-deep);}
+.card{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:14px 16px;margin-bottom:16px;}
+.card h3{margin:0 0 10px;font-size:11.5px;text-transform:uppercase;color:var(--ink-soft);font-weight:600;}
+table{width:100%;border-collapse:collapse;font-size:11px;}
+th{background:var(--navy-deep);color:#fff;font-weight:500;font-size:10px;text-transform:uppercase;padding:6px 4px;text-align:left;}
+td{padding:6px 4px;border-bottom:1px solid var(--line);}
 tr:last-child td{border-bottom:none;}
-.badge{border-radius:4px;padding:3px 9px;font-weight:600;font-size:12px;display:inline-block;min-width:52px;text-align:center;}
+.table-wrapper{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.badge{border-radius:3px;padding:2px 6px;font-weight:600;font-size:10px;display:inline-block;min-width:40px;text-align:center;}
 .b-ok{background:var(--bajo-bg);color:var(--bajo);}
 .b-warn{background:var(--medio-bg);color:var(--medio);}
 .b-bad{background:var(--alto-bg);color:var(--alto);}
-.person-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px;flex-wrap:wrap;gap:12px;}
-.person-header .name{font-family:Georgia,serif;font-size:22px;color:var(--navy-deep);}
-.person-header .area{font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin-top:2px;}
-.bignum{font-family:Georgia,serif;font-size:44px;color:var(--navy-deep);}
-.note{font-size:11.5px;color:var(--ink-soft);font-style:italic;}
+.b-castigo{background:#FFE0B2;color:#E65100;}
+.person-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;flex-wrap:wrap;gap:10px;}
+.person-header .name{font-family:Georgia,serif;font-size:20px;color:var(--navy-deep);}
+.person-header .area{font-size:11px;color:var(--ink-soft);text-transform:uppercase;margin-top:1px;}
+.editnum, .editdate{padding:4px 4px;border:1px solid var(--line);border-radius:3px;font-size:10px;}
+.editnum{width:60px;text-align:right;}
+.editdate{width:75px;}
+.btn-small{background:var(--navy);color:#fff;border:none;border-radius:3px;padding:3px 6px;font-size:9px;cursor:pointer;margin:0 2px;}
+.btn-small:hover{opacity:.9;}
+.btn-toggle{background:transparent;color:var(--navy);border:none;font-size:14px;cursor:pointer;padding:0;margin-right:8px;}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);z-index:999;align-items:center;justify-content:center;}
+.modal.active{display:flex;}
+.modal-content{background:#fff;border-radius:6px;padding:20px;width:90%;max-width:600px;max-height:80vh;overflow-y:auto;}
+.modal-close{float:right;font-size:24px;cursor:pointer;color:var(--ink-soft);}
+.modal h2{margin-top:0;color:var(--navy-deep);}
+.modal textarea{width:100%;height:140px;padding:8px;border:1px solid var(--line);border-radius:4px;font-family:monospace;font-size:11px;margin-bottom:10px;}
+.modal button{background:var(--navy-deep);color:#fff;border:none;border-radius:4px;padding:8px 14px;cursor:pointer;font-size:12px;}
+.modal a{color:var(--navy);text-decoration:underline;word-break:break-all;font-size:10px;}
+.savebar{position:sticky;top:0;background:#FFF6CC;border:1px solid #E8D888;border-radius:4px;
+  padding:8px 12px;margin-bottom:12px;font-size:11px;display:none;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+.printbtn{background:var(--navy-deep);color:#fff;border:none;border-radius:4px;padding:7px 14px;font-size:12px;cursor:pointer;}
 .chart-wrap{position:relative;width:100%;}
-.editnum{width:90px;padding:4px 6px;border:1px solid var(--line);border-radius:4px;font-size:12.5px;text-align:right;}
-.editnum:focus{outline:none;border-color:var(--navy);}
-.savebar{position:sticky;top:0;background:#FFF6CC;border:1px solid #E8D888;border-radius:6px;
-  padding:8px 14px;margin-bottom:16px;font-size:12.5px;display:none;justify-content:space-between;align-items:center;}
-.savebar button{background:var(--navy-deep);color:#fff;border:none;border-radius:4px;padding:5px 12px;font-size:12px;cursor:pointer;}
-footer{padding:16px 32px;border-top:1px solid var(--line);font-size:11px;color:var(--ink-soft);
-  display:flex;justify-content:space-between;grid-column:1/-1;}
-.printbtn{background:var(--navy-deep);color:#fff;border:none;border-radius:4px;padding:8px 16px;font-size:13px;cursor:pointer;}
-.printbtn:hover{opacity:.9;}
+.bono-comp{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0;font-size:11px;}
+.bono-comp div{padding:8px;background:#F5EBDB;border-radius:4px;}
+.bono-comp strong{color:var(--alto);}
+.criterios-box{background:#E8F4F8;padding:12px;border-left:4px solid var(--navy);border-radius:4px;margin-bottom:12px;font-size:11px;line-height:1.5;cursor:pointer;transition:all 0.2s;}
+.criterios-box:hover{background:#D8E8F4;}
+.criterios-box strong{color:var(--navy-deep);}
+.criterios-header{display:flex;align-items:flex-start;gap:8px;}
+.criterios-content{max-height:500px;overflow-y:auto;margin-top:8px;}
+.criterios-box.collapsed .criterios-content{display:none;}
+.criterios-box.collapsed{padding:8px 12px;}
+.btn-edit{background:var(--navy);color:#fff;border:none;border-radius:3px;padding:4px 8px;font-size:10px;cursor:pointer;}
+.respaldo-link{color:var(--navy);cursor:pointer;text-decoration:underline;font-size:9px;font-weight:600;}
+.respaldo-link:hover{opacity:.7;}
+footer{padding:12px 18px;border-top:1px solid var(--line);font-size:9px;color:var(--ink-soft);
+  display:flex;justify-content:space-between;flex-direction:column;gap:6px;grid-column:1/-1;}
+@media (max-width:768px){
+  .shell{grid-template-columns:1fr;}
+  .menu-toggle{display:inline-block;}
+  nav{position:fixed;top:0;left:-260px;width:260px;height:100%;z-index:998;transition:left 0.3s;}
+  nav.active{left:0;}
+  main{padding:16px 12px;}
+  .kpi-row{grid-template-columns:1fr;}
+  table{font-size:10px;}
+  .editdate{width:65px;}
+  .editnum{width:50px;}
+  .modal-content{width:95%;}
+}
 @media print{
-  nav, header .period, .savebar, footer, .no-print{display:none !important;}
+  nav, header .period, .savebar, footer, .no-print, .menu-toggle{display:none !important;}
   .shell{grid-template-columns:1fr;}
   main{padding:0;}
   .view{display:none !important;}
@@ -79,41 +112,2481 @@ footer{padding:16px 32px;border-top:1px solid var(--line);font-size:11px;color:v
 <div class="shell">
   <header>
     <div>
-      <div class="eyebrow">Holding Annahas · Confidencial — solo Gerencia de Auditoría y CEO</div>
-      <h1>Cierre Q2 2026 — KPIs y Bonificación</h1>
+      <div class="eyebrow">Holding Annahas · Confidencial</div>
+      <h1>Cierre Q2 2026 — KPIs y Evaluación</h1>
     </div>
-    <div class="period">
-      Trimestre: <strong>Abril – Junio 2026</strong><br>
-      Elaborado por: Lic. Alba Vera — Gerente de Auditoría Interna
-    </div>
+    <button class="menu-toggle" id="menuToggle">☰ Menú</button>
+    <div class="period"><strong>Abril – Junio 2026</strong></div>
   </header>
   <nav id="nav">
     <div class="navfoot">
-      <button id="btnHideSalary">Ocultar salarios</button>
-      <button id="btnExport">Descargar mis cambios</button>
-      <button id="btnImport">Cargar cambios guardados</button>
+      <button id="btnHideSalary">👁️ Ocultar salarios</button>
+      <button id="btnPenalidad">⚙️ % Penalidad</button>
+      <button id="btnExport">Descargar todo</button>
+      <button id="btnImport">Cargar cambios</button>
       <input type="file" id="fileImport" accept=".json">
     </div>
   </nav>
   <main>
     <div class="savebar" id="savebar">
-      <span>Tenés cambios sin descargar en esta sesión — el navegador no los guarda solo.</span>
+      <span>Cambios sin guardar.</span>
       <button id="btnExport2">Descargar ahora</button>
     </div>
     <div id="views"></div>
   </main>
   <footer>
-    <span>Fuente: Planilla de KPIs Q2 2026, validada por Auditoría Interna</span>
-    <span>Solo cuentan los KPIs con peso porcentual asignado — tope de medición 100%</span>
+    <span>Auditoría Interna — Criterios: Contabilidad ≤20 | Otros ≤5 del mes siguiente</span>
+    <span>Peso logrado = Peso × Cumplimiento — Total asignado = 100%</span>
   </footer>
+</div>
+
+<div id="modalCriterios" class="modal">
+  <div class="modal-content">
+    <span class="modal-close" id="closeCriterios">&times;</span>
+    <h2 id="modalTitle">Criterios de Evaluación</h2>
+    <textarea id="criteriosText" placeholder="Criterios..."></textarea>
+    <button onclick="saveCriterios()">Guardar criterios</button>
+  </div>
+</div>
+
+<div id="modalRespaldo" class="modal">
+  <div class="modal-content">
+    <span class="modal-close" id="closeRespaldo">&times;</span>
+    <h2 id="respaldoTitle">Respaldo y Evidencia</h2>
+    <p class="note" style="font-size:10px;color:#666;">Pegá un link de Google Drive o una descripción</p>
+    <textarea id="respaldoText" placeholder="https://drive.google.com/... o descripción"></textarea>
+    <button onclick="saveRespaldo()">Guardar respaldo</button>
+    <div id="respaldoView" style="margin-top:10px;padding:10px;background:#f9f9f9;border-radius:4px;display:none;">
+      <small style="color:#666;">Link actual:</small><br>
+      <a id="respaldoLink" class="respaldo-link" target="_blank">Ver respaldo →</a>
+    </div>
+  </div>
+</div>
+
+<div id="modalPenalidad" class="modal">
+  <div class="modal-content">
+    <span class="modal-close" id="closePenalidadModal">&times;</span>
+    <h2>% de Penalidad por Atraso</h2>
+    <label>Penalidad global (%):</label>
+    <input type="number" id="castigoGlobal" min="0" max="100" step="0.5" value="5">
+    <button onclick="savePenalidadGlobal()">Guardar castigo</button>
+  </div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
-let people = [{"area": "Comercial", "persona": "Angel Doldan", "salario": 15000000.0, "peso_resuelto": 1.0, "logrado": 0.839637543859649, "peso_pendiente": 0, "bono": 3778368.94736842, "estado": "OK PARA EVALUAR", "kpis": [{"kpi": "Ventas totales ↑15%", "peso": 0.3, "direccion": "Mayor mejor", "meta": 0.15, "esFraccionDirecta": false, "abril": 0.0946, "mayo": 0.2209, "junio": 0.2053, "cumplimiento": 1.0, "nota": "Meta sugerida del título — confirmar", "sinPeso": false}, {"kpi": "Ticket promedio ↑10%", "peso": 0.05, "direccion": "Mayor mejor", "meta": 0.1, "esFraccionDirecta": false, "abril": 0.096, "mayo": 0.2904, "junio": 0.15, "cumplimiento": 1.0, "nota": "Meta sugerida del título — confirmar", "sinPeso": false}, {"kpi": "Aumento de ventas de accesorios 10%", "peso": 0.1, "direccion": "Mayor mejor", "meta": 0.1, "esFraccionDirecta": false, "abril": 1.7, "mayo": -1.7, "junio": 0.015, "cumplimiento": 0.05, "nota": "Meta sugerida del título — confirmar", "sinPeso": false}, {"kpi": "Margen Bruto Mensual 30 %", "peso": 0.3, "direccion": "Mayor mejor", "meta": 0.3, "esFraccionDirecta": false, "abril": 0.325, "mayo": 0.3121, "junio": 0.3123, "cumplimiento": 1.0, "nota": "Meta sugerida del título — confirmar", "sinPeso": false}, {"kpi": "Financiacion propia vs objetivo comercial share del 2,5%", "peso": 0.1, "direccion": "Mayor mejor", "meta": 0.025, "esFraccionDirecta": false, "abril": 0.0245, "mayo": 0.0153, "junio": 0.0174, "cumplimiento": 0.762666666666667, "nota": "Meta sugerida del título — confirmar", "sinPeso": false}, {"kpi": "Ejecucion de acciones comerciales estrategicas del mes (Checklist de cumplimiento junto con MKT)", "peso": null, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": true, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": null, "nota": "Tarea de seguimiento (no pesa)", "sinPeso": true}, {"kpi": "Informes generales de ventas, servicios y financiamiento por tiendas y por asesor ", "peso": null, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": true, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": null, "nota": "Tarea de seguimiento (no pesa)", "sinPeso": true}, {"kpi": "Ranking de asesores por monto e items ", "peso": null, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": true, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": null, "nota": "Tarea de seguimiento (no pesa)", "sinPeso": true}, {"kpi": "Ranking de tiendas por cumplimiento de objetivo", "peso": null, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": true, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": null, "nota": "Tarea de seguimiento (no pesa)", "sinPeso": true}, {"kpi": "Ranking de tiendas por facturacion ", "peso": null, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": true, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": null, "nota": "Tarea de seguimiento (no pesa)", "sinPeso": true}, {"kpi": "El canal de Financiacion propia alcance un promedio de 350 millones al mes ", "peso": 0.1, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": true, "abril": 0.785097142857143, "mayo": 0.589841428571429, "junio": 0.616731428571429, "cumplimiento": 0.66389, "nota": null, "sinPeso": false}]}, {"area": "Compras", "persona": "Hugo Penayo", "salario": 5800000.0, "peso_resuelto": 1.0, "logrado": 1.0, "peso_pendiente": 0, "bono": 1740000.0, "estado": "OK PARA EVALUAR", "kpis": [{"kpi": "Forescast de demanda 100% precision ", "peso": 0.2, "direccion": "Mayor mejor", "meta": 1.0, "esFraccionDirecta": false, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": 1.0, "nota": "Meta sugerida del título — confirmar", "sinPeso": false}, {"kpi": "Cumplimiento de los procesos estructurados100%", "peso": null, "direccion": "Mayor mejor", "meta": 1.0, "esFraccionDirecta": false, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": null, "nota": "Tarea de seguimiento (no pesa)", "sinPeso": true}, {"kpi": "Variacion de precios controlada 90% (DESARROLLAR CON TI)", "peso": 0.1, "direccion": "Mayor mejor", "meta": 0.9, "esFraccionDirecta": false, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": 1.0, "nota": "Meta sugerida del título — confirmar", "sinPeso": false}, {"kpi": "Sourcing Alternativo aumentar 20%", "peso": 0.2, "direccion": "Mayor mejor", "meta": 0.2, "esFraccionDirecta": false, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": 1.0, "nota": "Meta sugerida del título — confirmar", "sinPeso": false}, {"kpi": "Automatizacion del 50% del proceso ", "peso": null, "direccion": "Mayor mejor", "meta": 0.5, "esFraccionDirecta": false, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": null, "nota": "Tarea de seguimiento (no pesa)", "sinPeso": true}, {"kpi": "Prevencion de Quiebres ", "peso": 0.5, "direccion": "Menor mejor", "meta": null, "esFraccionDirecta": true, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": 1.0, "nota": null, "sinPeso": false}]}, {"area": "Compras", "persona": "Celia Peralta", "salario": 24200000.0, "peso_resuelto": 1.0, "logrado": 1.0, "peso_pendiente": 0, "bono": 7260000.0, "estado": "OK PARA EVALUAR", "kpis": [{"kpi": "Forescast de demanda 100% precision ", "peso": 0.2, "direccion": "Mayor mejor", "meta": 1.0, "esFraccionDirecta": false, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": 1.0, "nota": "Meta sugerida del título — confirmar", "sinPeso": false}, {"kpi": "Cumplimiento de los procesos estructurados100%", "peso": null, "direccion": "Mayor mejor", "meta": 1.0, "esFraccionDirecta": false, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": null, "nota": "Tarea de seguimiento (no pesa)", "sinPeso": true}, {"kpi": "Variacion de precios controlada 90% (DESARROLLAR CON TI)", "peso": 0.1, "direccion": "Mayor mejor", "meta": 0.9, "esFraccionDirecta": false, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": 1.0, "nota": "Meta sugerida del título — confirmar", "sinPeso": false}, {"kpi": "Sourcing Alternativo aumentar 20%", "peso": 0.2, "direccion": "Mayor mejor", "meta": 0.2, "esFraccionDirecta": false, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": 1.0, "nota": "Meta sugerida del título — confirmar", "sinPeso": false}, {"kpi": "Automatizacion del 50% del proceso ", "peso": null, "direccion": "Mayor mejor", "meta": 0.5, "esFraccionDirecta": false, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": null, "nota": "Tarea de seguimiento (no pesa)", "sinPeso": true}, {"kpi": "Prevencion de Quiebres ", "peso": 0.5, "direccion": "Menor mejor", "meta": null, "esFraccionDirecta": true, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": 1.0, "nota": null, "sinPeso": false}]}, {"area": "Contabilidad", "persona": "Liliana Rojas", "salario": 13200000.0, "peso_resuelto": 1.0, "logrado": 0.893333333333333, "peso_pendiente": 0, "bono": 3537600.0, "estado": "OK PARA EVALUAR", "kpis": [{"kpi": "Conciliaciones bancarias mensual al 20 de cada mes", "peso": 0.1, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": true, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": 1.0, "nota": null, "sinPeso": false}, {"kpi": "RRHH MODULO -Integracion contable iniciar ( TI 100%)", "peso": null, "direccion": "Mayor mejor", "meta": 1.0, "esFraccionDirecta": false, "abril": 0.5, "mayo": 0.98, "junio": 1.0, "cumplimiento": null, "nota": "Tarea de seguimiento (no pesa)", "sinPeso": true}, {"kpi": "Cierre mensual Comercial 10 de cada mes", "peso": 0.2, "direccion": "Mayor mejor", "meta": 0.1, "esFraccionDirecta": false, "abril": 0.2, "mayo": 0.2, "junio": 1.0, "cumplimiento": 0.466666666666667, "nota": null, "sinPeso": false}, {"kpi": "Cumplimiento legal y fiscal 100%/ mensual ", "peso": 0.2, "direccion": "Mayor mejor", "meta": 0.1, "esFraccionDirecta": false, "abril": 0.2, "mayo": 0.2, "junio": 1.0, "cumplimiento": 1.0, "nota": "Meta sugerida del título — confirmar", "sinPeso": false}, {"kpi": "Composicion de cuentas del Pasivo-Activo 30-04-26", "peso": 0.1, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": true, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": 1.0, "nota": null, "sinPeso": false}, {"kpi": "Cierre Balance trimestral 30-04-26", "peso": 0.4, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": true, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": 1.0, "nota": null, "sinPeso": false}]}, {"area": "Finanzas", "persona": "Jorge Bogado", "salario": 24000000.0, "peso_resuelto": 1.0, "logrado": 0.595224358974359, "peso_pendiente": 0, "bono": 4285615.38461538, "estado": "OK PARA EVALUAR", "kpis": [{"kpi": "10 De cada mes conciliaciones bancarias - Conciliaciones de TD-TC Y Control de ingresos en Gral. ", "peso": null, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": true, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": null, "nota": "Tarea de seguimiento (no pesa)", "sinPeso": true}, {"kpi": "Flujo de caja mensual ", "peso": null, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": true, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": null, "nota": "Tarea de seguimiento (no pesa)", "sinPeso": true}, {"kpi": "Rentabilidad Neta 11,2%", "peso": 0.5, "direccion": "Mayor mejor", "meta": 0.112, "esFraccionDirecta": false, "abril": 0.1064, "mayo": 0.0956, "junio": 0.0598, "cumplimiento": 0.779166666666667, "nota": "Meta sugerida del título — confirmar · Re-escalado ÷100 en: Abril, Junio", "sinPeso": false}, {"kpi": "Conciliaciones de otras plataformas ", "peso": null, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": true, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": null, "nota": "Tarea de seguimiento (no pesa)", "sinPeso": true}, {"kpi": "Flujo de caja diario 100% actualizado", "peso": null, "direccion": "Mayor mejor", "meta": 1.0, "esFraccionDirecta": false, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": null, "nota": "Tarea de seguimiento (no pesa)", "sinPeso": true}, {"kpi": "Gastos ↓ 10% vs mes año anterior", "peso": null, "direccion": "Menor mejor", "meta": 1.0, "esFraccionDirecta": false, "abril": 0.150410788960767, "mayo": 0.150410788960767, "junio": 0.150410788960767, "cumplimiento": null, "nota": "Tarea de seguimiento (no pesa)", "sinPeso": true}, {"kpi": "Descuentos financieros capturados ↑ 50%", "peso": 0.3, "direccion": "Mayor mejor", "meta": 0.5, "esFraccionDirecta": false, "abril": 0.3, "mayo": 0.3, "junio": 0.3, "cumplimiento": 0.6, "nota": "Meta sugerida del título — confirmar", "sinPeso": false}, {"kpi": "Costos financieros ↓10%", "peso": 0.2, "direccion": "Menor mejor", "meta": 0.1, "esFraccionDirecta": false, "abril": 0.8, "mayo": 0.8, "junio": 0.74, "cumplimiento": 0.128205128205128, "nota": "Meta sugerida del título — confirmar", "sinPeso": false}, {"kpi": "EEFF Ejecutado vs proyectados mensual 30/04", "peso": null, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": true, "abril": null, "mayo": 1.0237, "junio": 0.85, "cumplimiento": null, "nota": "Tarea de seguimiento (no pesa)", "sinPeso": true}, {"kpi": "Forecast de flujo 85% precisión al cierre del semestre", "peso": null, "direccion": "Mayor mejor", "meta": 0.85, "esFraccionDirecta": false, "abril": null, "mayo": 0.9603, "junio": 0.81, "cumplimiento": null, "nota": "Tarea de seguimiento (no pesa)", "sinPeso": true}]}, {"area": "Administracion", "persona": "Norma Martinez", "salario": 19000000.0, "peso_resuelto": 1.0, "logrado": 0.98125, "peso_pendiente": 0, "bono": 5593125.0, "estado": "OK PARA EVALUAR", "kpis": [{"kpi": "Morosidad = >5%", "peso": 0.3, "direccion": "Menor mejor", "meta": 0.05, "esFraccionDirecta": false, "abril": 0.06, "mayo": 0.05, "junio": 0.05, "cumplimiento": 0.9375, "nota": "Meta sugerida del título — confirmar", "sinPeso": false}, {"kpi": "50% proveedores conciliados ", "peso": 0.2, "direccion": "Mayor mejor", "meta": 0.5, "esFraccionDirecta": false, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": 1.0, "nota": "Meta sugerida del título — confirmar", "sinPeso": false}, {"kpi": "Alquileres ->5%", "peso": 0.1, "direccion": "Menor mejor", "meta": 0.05, "esFraccionDirecta": false, "abril": 0.031, "mayo": 0.0271, "junio": 0.0315, "cumplimiento": 1.0, "nota": "Meta sugerida del título — confirmar", "sinPeso": false}, {"kpi": "Disminucion del 10% de gastos ", "peso": 0.3, "direccion": "Mayor mejor", "meta": 0.1, "esFraccionDirecta": false, "abril": 0.150410788960767, "mayo": 0.150410788960767, "junio": 0.150410788960767, "cumplimiento": 1.0, "nota": "Meta sugerida del título — confirmar", "sinPeso": false}, {"kpi": "Conciliacion de Tienda Naranja", "peso": 0.1, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": true, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": 1.0, "nota": null, "sinPeso": false}, {"kpi": "Presentacion quincenal de reportes Ventas sobre debajo del costo", "peso": null, "direccion": "Menor mejor", "meta": null, "esFraccionDirecta": true, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": null, "nota": "Tarea de seguimiento (no pesa)", "sinPeso": true}, {"kpi": "100% Provision de insumos", "peso": null, "direccion": "Mayor mejor", "meta": 1.0, "esFraccionDirecta": false, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": null, "nota": "Tarea de seguimiento (no pesa)", "sinPeso": true}]}, {"area": "RRHH", "persona": "Nilsa Gamarra", "salario": 12000000.0, "peso_resuelto": 1.0, "logrado": 1.0, "peso_pendiente": 0, "bono": 3600000.0, "estado": "OK PARA EVALUAR", "kpis": [{"kpi": "Integracion contable iniciar ( TI 100%)", "peso": 0.4, "direccion": "Mayor mejor", "meta": 0.1, "esFraccionDirecta": false, "abril": 0.15, "mayo": 0.98, "junio": 1.0, "cumplimiento": 1.0, "nota": "Meta sugerida del título — confirmar", "sinPeso": false}, {"kpi": "Planilla salarial <7%", "peso": 0.2, "direccion": "Menor mejor", "meta": 0.07, "esFraccionDirecta": false, "abril": 0.0503, "mayo": 0.051, "junio": 0.042, "cumplimiento": 1.0, "nota": "Meta sugerida del título — confirmar", "sinPeso": false}, {"kpi": "Recibos pagos de salarios firmados al 100%", "peso": 0.1, "direccion": "Mayor mejor", "meta": 1.0, "esFraccionDirecta": false, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": 1.0, "nota": "Meta sugerida del título — confirmar", "sinPeso": false}, {"kpi": "Reporte comunicaciones IPS/MTESS 100%", "peso": 0.1, "direccion": "Mayor mejor", "meta": 1.0, "esFraccionDirecta": false, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": 1.0, "nota": "Meta sugerida del título — confirmar", "sinPeso": false}, {"kpi": "Cumplimiento de plan de capacitacion realizados al 50% (4)", "peso": 0.2, "direccion": "Mayor mejor", "meta": 0.5, "esFraccionDirecta": false, "abril": 0.3, "mayo": 0.5, "junio": 1.0, "cumplimiento": 1.0, "nota": "Meta sugerida del título — confirmar", "sinPeso": false}]}, {"area": "Tesoreria", "persona": "Hilda Escobar", "salario": 6000000.0, "peso_resuelto": 1.0, "logrado": 1.0, "peso_pendiente": 0, "bono": 1800000.0, "estado": "OK PARA EVALUAR", "kpis": [{"kpi": "100% conciliaciones automáticas", "peso": 0.1, "direccion": "Mayor mejor", "meta": 1.0, "esFraccionDirecta": false, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": 1.0, "nota": "Meta sugerida del título — confirmar", "sinPeso": false}, {"kpi": "10 De cada mes conciliaciones bancarias - Conciliaciones de TD-TC Y Control de ingresos en Gral. ", "peso": 0.3, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": true, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": 1.0, "nota": null, "sinPeso": false}, {"kpi": "Flujo de caja mensual ", "peso": 0.3, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": true, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": 1.0, "nota": null, "sinPeso": false}, {"kpi": "Conciliaciones de otras plataformas ", "peso": 0.1, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": true, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": 1.0, "nota": null, "sinPeso": false}, {"kpi": "Flujo de caja diario 100% actualizado", "peso": 0.2, "direccion": "Mayor mejor", "meta": 1.0, "esFraccionDirecta": false, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": 1.0, "nota": "Meta sugerida del título — confirmar", "sinPeso": false}, {"kpi": "Cero pagos fuera de políticas", "peso": null, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": false, "abril": null, "mayo": null, "junio": null, "cumplimiento": null, "nota": "Tarea de seguimiento (no pesa)", "sinPeso": true}]}, {"area": "Auditoria", "persona": "Alba Vera", "salario": 10000000.0, "peso_resuelto": 1.0, "logrado": 1.0, "peso_pendiente": 0, "bono": 3000000.0, "estado": "OK PARA EVALUAR", "kpis": [{"kpi": "Tesorería: seguimiento a conciliaciones y ajustes automáticos. PIDIERON PRORROGA ", "peso": 0.1, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": true, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": 1.0, "nota": null, "sinPeso": false}, {"kpi": "Contabilidad: control de cuentas críticas (proveedores, anticipos, bancos).", "peso": 0.2, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": true, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": 1.0, "nota": null, "sinPeso": false}, {"kpi": "Recursos Humanos: revisión de beneficios, vacaciones y cargas sociales.", "peso": 0.2, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": true, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": 1.0, "nota": null, "sinPeso": false}, {"kpi": "Inventarios: ejecución y cierre de inventarios físicos (al menos 95% tiendas).", "peso": 0.1, "direccion": "Mayor mejor", "meta": 0.95, "esFraccionDirecta": false, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": 1.0, "nota": "Meta sugerida del título — confirmar", "sinPeso": false}, {"kpi": "Administración: control de gastos y contratos de servicios.", "peso": 0.1, "direccion": "Menor mejor", "meta": null, "esFraccionDirecta": true, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": 1.0, "nota": null, "sinPeso": false}, {"kpi": "RRHH MODULO -Integracion contable iniciar ", "peso": null, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": true, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": null, "nota": "Tarea de seguimiento (no pesa)", "sinPeso": true}, {"kpi": "Tesorería y Ventas: control de recaudaciones versus plataformas digitales; detección de diferencias.", "peso": 0.3, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": true, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": 1.0, "nota": null, "sinPeso": false}]}, {"area": "TI", "persona": "Diego Gamarra", "salario": 15000000.0, "peso_resuelto": 1.0, "logrado": 0.738333333333333, "peso_pendiente": 0, "bono": 3322500.0, "estado": "OK PARA EVALUAR", "kpis": [{"kpi": "RRHH MODULO -Integracion contable iniciar ", "peso": 0.5, "direccion": "Mayor mejor", "meta": 0.1, "esFraccionDirecta": false, "abril": 0.15, "mayo": 0.98, "junio": 1.0, "cumplimiento": 0.71, "nota": null, "sinPeso": false}, {"kpi": "Marcacion sitematizadas- descuentos automaticos ", "peso": null, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": true, "abril": 0.45, "mayo": 0.75, "junio": 0.9, "cumplimiento": null, "nota": "Tarea de seguimiento (no pesa)", "sinPeso": true}, {"kpi": "Adecuacion de base de datos, formularios y reportes para el uso del sistema s/ division estrategica ", "peso": 0.5, "direccion": "Mayor mejor", "meta": 0.1, "esFraccionDirecta": false, "abril": 0.45, "mayo": 0.9, "junio": 0.95, "cumplimiento": 0.766666666666667, "nota": null, "sinPeso": false}, {"kpi": "Asientos contables direccionados por Sucursal ", "peso": null, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": true, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": null, "nota": "Tarea de seguimiento (no pesa)", "sinPeso": true}, {"kpi": "Generacion de Tiket ( 100% a respuestas urgentes)", "peso": null, "direccion": "Mayor mejor", "meta": 1.0, "esFraccionDirecta": false, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": null, "nota": "Tarea de seguimiento (no pesa)", "sinPeso": true}, {"kpi": "Descarga de datos en Contabilidad", "peso": null, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": true, "abril": 1.0, "mayo": 1.0, "junio": 1.0, "cumplimiento": null, "nota": "Tarea de seguimiento (no pesa)", "sinPeso": true}]}, {"area": "Marketing", "persona": "Michele Annahas", "salario": 18000000.0, "peso_resuelto": 1.0, "logrado": 0.60322, "peso_pendiente": 0, "bono": 3257388.0, "estado": "OK PARA EVALUAR", "kpis": [{"kpi": "Porcentajes de ventas financiadas ", "peso": 0.15, "direccion": "Mayor mejor", "meta": 0.025, "esFraccionDirecta": false, "abril": 0.0245, "mayo": 0.0133, "junio": 0.0174, "cumplimiento": 0.736, "nota": "Meta confirmada por Alba (5% del total de ventas, según Q1) · Re-escalado ÷100 en: Abril", "sinPeso": false}, {"kpi": "Tasa de recompra ", "peso": 0.1, "direccion": "Mayor mejor", "meta": 0.1, "esFraccionDirecta": false, "abril": 0.103, "mayo": 11.6, "junio": 11.8, "cumplimiento": 1.0, "nota": "Falta meta (monto/cantidad sin % en el título)", "sinPeso": false}, {"kpi": "ROAS real por campaña.", "peso": 0.2, "direccion": "Mayor mejor", "meta": 0.1, "esFraccionDirecta": false, "abril": null, "mayo": null, "junio": 0.107, "cumplimiento": 1.0, "nota": "Línea base nueva (junio) — 100% logrado", "sinPeso": false}, {"kpi": "CAC (costo de adquisicion de clientes)", "peso": 0.05, "direccion": "Menor mejor", "meta": null, "esFraccionDirecta": true, "abril": null, "mayo": null, "junio": 24655.0, "cumplimiento": 1.0, "nota": "Línea base nueva (junio) — 100% logrado", "sinPeso": false}, {"kpi": "Tasa de conversion de leads", "peso": 0.25, "direccion": "Mayor mejor", "meta": 0.1, "esFraccionDirecta": false, "abril": 0.1, "mayo": 0.3, "junio": 0.3, "cumplimiento": 0.233333333333333, "nota": null, "sinPeso": false}, {"kpi": "Ticket promedio", "peso": 0.15, "direccion": "Mayor mejor", "meta": 0.15, "esFraccionDirecta": false, "abril": 0.096, "mayo": 0.2904, "junio": 0.15, "cumplimiento": 0.1788, "nota": null, "sinPeso": false}, {"kpi": "Efectividad sobre la inversion", "peso": 0.1, "direccion": "Mayor mejor", "meta": 0.1, "esFraccionDirecta": false, "abril": 0.7, "mayo": 0.64, "junio": 0.39, "cumplimiento": 0.576666666666667, "nota": null, "sinPeso": false}]}, {"area": "MATCH", "persona": "CLM", "salario": 22500000.0, "peso_resuelto": 1.0, "logrado": 0.929335, "peso_pendiente": 0, "bono": 6273011.25, "estado": "OK PARA EVALUAR", "kpis": [{"kpi": "Ventas totales ↑ igualar año 2025 (en ventas o margen)", "peso": 0.2, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": true, "abril": null, "mayo": 1.0494, "junio": 1.288, "cumplimiento": 1.0, "nota": "Solo May-Jun (arrancó en mayo)", "sinPeso": false}, {"kpi": "Ticket promedio ↑10%", "peso": 0.15, "direccion": "Mayor mejor", "meta": 0.1, "esFraccionDirecta": false, "abril": null, "mayo": 1.0, "junio": 1.0, "cumplimiento": 1.0, "nota": "Meta sugerida del título — confirmar · Solo May-Jun (arrancó en mayo)", "sinPeso": false}, {"kpi": "Margen Bruto Mensual 50 %", "peso": 0.2, "direccion": "Mayor mejor", "meta": 0.5, "esFraccionDirecta": false, "abril": null, "mayo": 1.052, "junio": 1.04, "cumplimiento": 1.0, "nota": "Meta sugerida del título — confirmar · Solo May-Jun (arrancó en mayo)", "sinPeso": false}, {"kpi": "Reporte semanal de recorrido de tiendas fin de semana", "peso": 0.1, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": true, "abril": null, "mayo": 1.0, "junio": 1.0, "cumplimiento": 1.0, "nota": "Solo May-Jun (arrancó en mayo)", "sinPeso": false}, {"kpi": "Implementación ecommerce 100%", "peso": 0.15, "direccion": "Mayor mejor", "meta": 1.0, "esFraccionDirecta": false, "abril": null, "mayo": 0.6, "junio": 1.0, "cumplimiento": 0.8, "nota": "Meta sugerida del título — confirmar · Solo May-Jun (arrancó en mayo)", "sinPeso": false}, {"kpi": "Introducción de 2 nuevas líneas", "peso": 0.1, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": true, "abril": null, "mayo": 1.0, "junio": 1.0, "cumplimiento": 1.0, "nota": "Solo May-Jun (arrancó en mayo)", "sinPeso": false}, {"kpi": "Ventas de overstock: Gs. 170.000.000", "peso": 0.1, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": true, "abril": null, "mayo": 0.5599, "junio": 0.6268, "cumplimiento": 0.59335, "nota": "Solo May-Jun (arrancó en mayo)", "sinPeso": false}, {"kpi": "Capacitación en Analitycals", "peso": null, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": true, "abril": null, "mayo": 0.3, "junio": 0.8, "cumplimiento": null, "nota": "Tarea de seguimiento (no pesa)", "sinPeso": true}, {"kpi": "Procesos Estandarizados 100%", "peso": null, "direccion": "Mayor mejor", "meta": 1.0, "esFraccionDirecta": false, "abril": null, "mayo": 1.0, "junio": 1.0, "cumplimiento": null, "nota": "Tarea de seguimiento (no pesa) · Re-escalado ÷100 en: Junio", "sinPeso": true}, {"kpi": "Sistematización de procesos ,", "peso": null, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": false, "abril": null, "mayo": null, "junio": null, "cumplimiento": null, "nota": "Tarea de seguimiento (no pesa)", "sinPeso": true}, {"kpi": "Presupuesto mensual", "peso": null, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": true, "abril": null, "mayo": 0.53, "junio": 0.61, "cumplimiento": null, "nota": "Tarea de seguimiento (no pesa)", "sinPeso": true}, {"kpi": "Plan Mensual presentar el 15 de cada mes", "peso": null, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": true, "abril": null, "mayo": 1.0, "junio": 1.0, "cumplimiento": null, "nota": "Tarea de seguimiento (no pesa)", "sinPeso": true}, {"kpi": "Seguimiento de alianzas con bancos", "peso": null, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": false, "abril": null, "mayo": null, "junio": null, "cumplimiento": null, "nota": "Tarea de seguimiento (no pesa)", "sinPeso": true}, {"kpi": "Realizar los acuerdos con proveedores", "peso": null, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": true, "abril": null, "mayo": 1.0, "junio": 1.0, "cumplimiento": null, "nota": "Tarea de seguimiento (no pesa)", "sinPeso": true}, {"kpi": "Participación directa en producción de material visual (ejemplo sesiones de fotos)", "peso": null, "direccion": "Mayor mejor", "meta": null, "esFraccionDirecta": true, "abril": null, "mayo": 1.0, "junio": 1.0, "cumplimiento": null, "nota": "Tarea de seguimiento (no pesa)", "sinPeso": true}]}];
+let people = [
+  {
+    "area": "Comercial",
+    "persona": "Angel Doldan",
+    "salario": 15000000,
+    "peso_resuelto": 1,
+    "logrado": 0.7884094736842107,
+    "peso_pendiente": 0,
+    "bono": 3547842.631578948,
+    "estado": "OK PARA EVALUAR",
+    "kpis": [
+      {
+        "kpi": "Ventas totales ↑15%",
+        "peso": 0.3,
+        "direccion": "Mayor mejor",
+        "meta": 0.15,
+        "esFraccionDirecta": false,
+        "abril": -0.06,
+        "mayo": 0.225,
+        "junio": 0.10300000000000001,
+        "cumplimiento": 0.5955555555555556,
+        "nota": "Meta sugerida del título — confirmar",
+        "sinPeso": false,
+        "valorNum": 0.08933333333333333,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "01/06/2026",
+        "fecha_entrega_junio": "01/07/2026",
+        "respaldo_abril": "https://docs.google.com/spreadsheets/d/1yMgg1HI8wYbKf9uBrC0HvDWW-lnxCgBb/edit?usp=sharing&ouid=116872041149205063859&rtpof=true&sd=true",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 0.5955555555555556
+      },
+      {
+        "kpi": "Ticket promedio ↑10%",
+        "peso": 0.1,
+        "direccion": "Mayor mejor",
+        "meta": 0.1,
+        "esFraccionDirecta": false,
+        "abril": 0,
+        "mayo": 0.2904,
+        "junio": 0.15,
+        "cumplimiento": 1,
+        "nota": "Meta sugerida del título — confirmar",
+        "sinPeso": false,
+        "valorNum": 0.1468,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1.468
+      },
+      {
+        "kpi": "Aumento de ventas de accesorios 10%",
+        "peso": 0.1,
+        "direccion": "Mayor mejor",
+        "meta": 0.1,
+        "esFraccionDirecta": false,
+        "abril": 0,
+        "mayo": 0.27899999999999997,
+        "junio": 0.429,
+        "cumplimiento": 1,
+        "nota": "Meta sugerida del título — confirmar",
+        "sinPeso": false,
+        "valorNum": 0.236,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 2.36
+      },
+      {
+        "kpi": "Margen Bruto Mensual 30 %",
+        "peso": 0.3,
+        "direccion": "Mayor mejor",
+        "meta": 0.3,
+        "esFraccionDirecta": false,
+        "abril": 0.322,
+        "mayo": 0.248,
+        "junio": 0.263,
+        "cumplimiento": 0.9255555555555556,
+        "nota": "Meta sugerida del título — confirmar",
+        "sinPeso": false,
+        "valorNum": 0.2776666666666667,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 0.9255555555555556
+      },
+      {
+        "kpi": "Financiacion propia vs objetivo comercial share del 2,5%",
+        "peso": 0.1,
+        "direccion": "Mayor mejor",
+        "meta": 0.025,
+        "esFraccionDirecta": false,
+        "abril": 0.0245,
+        "mayo": 0.0153,
+        "junio": 0.0174,
+        "cumplimiento": 0.7626666666666666,
+        "nota": "Meta sugerida del título — confirmar",
+        "sinPeso": false,
+        "valorNum": 0.019066666666666666,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 0.7626666666666666
+      },
+      {
+        "kpi": "Ejecucion de acciones comerciales estrategicas del mes (Checklist de cumplimiento junto con MKT)",
+        "peso": null,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Tarea de seguimiento (no pesa)",
+        "sinPeso": true,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "Informes generales de ventas, servicios y financiamiento por tiendas y por asesor ",
+        "peso": null,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Tarea de seguimiento (no pesa)",
+        "sinPeso": true,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "Ranking de asesores por monto e items ",
+        "peso": null,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Tarea de seguimiento (no pesa)",
+        "sinPeso": true,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "Ranking de tiendas por cumplimiento de objetivo",
+        "peso": null,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Tarea de seguimiento (no pesa)",
+        "sinPeso": true,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "Ranking de tiendas por facturacion ",
+        "peso": null,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Tarea de seguimiento (no pesa)",
+        "sinPeso": true,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "El canal de Financiacion propia alcance un promedio de 350 millones al mes ",
+        "peso": 0.1,
+        "direccion": "Mayor mejor",
+        "meta": 0,
+        "esFraccionDirecta": true,
+        "abril": 0.785097142857143,
+        "mayo": 0.589841428571429,
+        "junio": 0.616731428571429,
+        "cumplimiento": 0.6638900000000003,
+        "nota": null,
+        "sinPeso": false,
+        "valorNum": 0.6638900000000003,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 0.6638900000000003
+      }
+    ],
+    "criterios_evaluacion": "COMERCIAL — Criterios de Evaluación Q2 2026\nEvaluación: vs Mismo mes año anterior (Abril 2025)\n• Aumento de ventas totales: debe ser 15% mayor a abril 2025 (línea base histórica)\n• Margen bruto mínimo: mantener 30% cada mes (vs presupuesto)\n• Financiación propia: mínimo 2.5% del volumen total vendido\n• Reporte mensual: entrega antes del 5 de cada mes con:\n  - Estado de ventas vs mes anterior del año\n  - Análisis de margen\n  - Identificación de quiebres/riesgos\n• Validación: reconciliación de cifras con Finanzas (0 discrepancias)\n• Método de medición: Compara cada mes (abril, mayo, junio) vs su equivalente 2025",
+    "bono_sin_castigo": 3547842.631578948,
+    "castigo_monto": 0
+  },
+  {
+    "area": "Compras",
+    "persona": "Hugo Penayo",
+    "salario": 5800000,
+    "peso_resuelto": 1,
+    "logrado": 1,
+    "peso_pendiente": 0,
+    "bono": 1653000,
+    "estado": "OK PARA EVALUAR",
+    "kpis": [
+      {
+        "kpi": "Forescast de demanda 100% precision ",
+        "peso": 0.2,
+        "direccion": "Mayor mejor",
+        "meta": 1,
+        "esFraccionDirecta": false,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Meta sugerida del título — confirmar",
+        "sinPeso": false,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "18/06/2026",
+        "fecha_entrega_junio": "14/07/2026",
+        "respaldo_abril": "https://drive.google.com/drive/folders/1lN2XZgVgImABMttiujK4615AmCxHofC3?usp=drive_link",
+        "respaldo_mayo": "https://docs.google.com/document/d/17kDlDiR3ZH5wjfnlFIwX0C1lP9QvdG50/edit?usp=sharing&ouid=116872041149205063859&rtpof=true&sd=true",
+        "respaldo_junio": "https://docs.google.com/document/d/13ZbeZ8WGQlkwUXE_-XNlF0J8lYQm7nJw/edit?usp=sharing&ouid=116872041149205063859&rtpof=true&sd=true",
+        "atrasado_abril": false,
+        "atrasado_mayo": true,
+        "atrasado_junio": true,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "Cumplimiento de los procesos estructurados100%",
+        "peso": null,
+        "direccion": "Mayor mejor",
+        "meta": 1,
+        "esFraccionDirecta": false,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Tarea de seguimiento (no pesa)",
+        "sinPeso": true,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "Variacion de precios controlada 90% (DESARROLLAR CON TI)",
+        "peso": 0.1,
+        "direccion": "Mayor mejor",
+        "meta": 0.9,
+        "esFraccionDirecta": false,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Meta sugerida del título — confirmar",
+        "sinPeso": false,
+        "valorNum": 1,
+        "fecha_entrega_abril": "10/05/2026",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": true,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1.1111111111111112
+      },
+      {
+        "kpi": "Sourcing Alternativo aumentar 20%",
+        "peso": 0.2,
+        "direccion": "Mayor mejor",
+        "meta": 0.2,
+        "esFraccionDirecta": false,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Meta sugerida del título — confirmar",
+        "sinPeso": false,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 5
+      },
+      {
+        "kpi": "Automatizacion del 50% del proceso ",
+        "peso": null,
+        "direccion": "Mayor mejor",
+        "meta": 0.5,
+        "esFraccionDirecta": false,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Tarea de seguimiento (no pesa)",
+        "sinPeso": true,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 2
+      },
+      {
+        "kpi": "Prevencion de Quiebres ",
+        "peso": 0.5,
+        "direccion": "Menor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": null,
+        "sinPeso": false,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      }
+    ],
+    "criterios_evaluacion": "COMPRAS — Criterios de Evaluación Q2 2026\nEvaluación: Cumplimiento de calendario + trazabilidad\n• Entrega de reportes: antes del 10 de cada mes, debe incluir:\n  - Órdenes de compra emitidas (cantidad, montos, proveedores)\n  - Quiebres de inventario ocurridos (máximo 2/mes tolerable)\n  - Reducción de costo vs mes anterior (% alcanzado)\n  - Tiempo promedio de entrega por proveedor\n• Trazabilidad documentada: cada orden debe tener:\n  - Requisición original (fecha)\n  - Orden de compra (fecha)\n  - Recepción de mercadería (fecha)\n  - Conformidad de inventario (firma)\n• Cumplimiento de plazo: máximo 3 días hábiles desde requisición a orden\n• Auditoría: Alba revisa 10% aleatorio de órdenes cada mes",
+    "bono_sin_castigo": 1740000,
+    "castigo_monto": 87000
+  },
+  {
+    "area": "Compras",
+    "persona": "Celia Peralta",
+    "salario": 24200000,
+    "peso_resuelto": 1,
+    "logrado": 1,
+    "peso_pendiente": 0,
+    "bono": 6897000,
+    "estado": "OK PARA EVALUAR",
+    "kpis": [
+      {
+        "kpi": "Forescast de demanda 100% precision ",
+        "peso": 0.2,
+        "direccion": "Mayor mejor",
+        "meta": 1,
+        "esFraccionDirecta": false,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Meta sugerida del título — confirmar",
+        "sinPeso": false,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "18/06/2026",
+        "fecha_entrega_junio": "14/07/2026",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "https://docs.google.com/document/d/17kDlDiR3ZH5wjfnlFIwX0C1lP9QvdG50/edit?usp=sharing&ouid=116872041149205063859&rtpof=true&sd=true",
+        "atrasado_abril": false,
+        "atrasado_mayo": true,
+        "atrasado_junio": true,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "Cumplimiento de los procesos estructurados100%",
+        "peso": null,
+        "direccion": "Mayor mejor",
+        "meta": 1,
+        "esFraccionDirecta": false,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Tarea de seguimiento (no pesa)",
+        "sinPeso": true,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "Variacion de precios controlada 90% (DESARROLLAR CON TI)",
+        "peso": 0.1,
+        "direccion": "Mayor mejor",
+        "meta": 0.9,
+        "esFraccionDirecta": false,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Meta sugerida del título — confirmar",
+        "sinPeso": false,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "18/06/2026",
+        "fecha_entrega_junio": "14/07/2026",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": true,
+        "atrasado_junio": true,
+        "valor_crudo": 1.1111111111111112
+      },
+      {
+        "kpi": "Sourcing Alternativo aumentar 20%",
+        "peso": 0.2,
+        "direccion": "Mayor mejor",
+        "meta": 0.2,
+        "esFraccionDirecta": false,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Meta sugerida del título — confirmar",
+        "sinPeso": false,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "18/06/2026",
+        "fecha_entrega_junio": "14/07/2026",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": true,
+        "atrasado_junio": true,
+        "valor_crudo": 5
+      },
+      {
+        "kpi": "Automatizacion del 50% del proceso ",
+        "peso": null,
+        "direccion": "Mayor mejor",
+        "meta": 0.5,
+        "esFraccionDirecta": false,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Tarea de seguimiento (no pesa)",
+        "sinPeso": true,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 2
+      },
+      {
+        "kpi": "Prevencion de Quiebres ",
+        "peso": 0.5,
+        "direccion": "Menor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": null,
+        "sinPeso": false,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "18/06/2026",
+        "fecha_entrega_junio": "14/07/2026",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": true,
+        "atrasado_junio": true,
+        "valor_crudo": 1
+      }
+    ],
+    "criterios_evaluacion": "COMPRAS — Criterios de Evaluación Q2 2026\nEvaluación: Cumplimiento de calendario + trazabilidad\n• Entrega de reportes: antes del 10 de cada mes, debe incluir:\n  - Órdenes de compra emitidas (cantidad, montos, proveedores)\n  - Quiebres de inventario ocurridos (máximo 2/mes tolerable)\n  - Reducción de costo vs mes anterior (% alcanzado)\n  - Tiempo promedio de entrega por proveedor\n• Trazabilidad documentada: cada orden debe tener:\n  - Requisición original (fecha)\n  - Orden de compra (fecha)\n  - Recepción de mercadería (fecha)\n  - Conformidad de inventario (firma)\n• Cumplimiento de plazo: máximo 3 días hábiles desde requisición a orden\n• Auditoría: Alba revisa 10% aleatorio de órdenes cada mes",
+    "bono_sin_castigo": 7260000,
+    "castigo_monto": 363000
+  },
+  {
+    "area": "Contabilidad",
+    "persona": "Liliana Rojas",
+    "salario": 13200000,
+    "peso_resuelto": 1,
+    "logrado": 1,
+    "peso_pendiente": 0,
+    "bono": 3960000,
+    "estado": "OK PARA EVALUAR",
+    "kpis": [
+      {
+        "kpi": "Conciliaciones bancarias mensual al 20 de cada mes",
+        "peso": 0.1,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": null,
+        "sinPeso": false,
+        "valorNum": 1,
+        "fecha_entrega_abril": "20/05/2026",
+        "fecha_entrega_mayo": "17/06/2026",
+        "fecha_entrega_junio": "15/07/2026",
+        "respaldo_abril": "https://drive.google.com/drive/folders/1_X3LIO8viBMtZNpSTB6vY-1Ldbu8B5Tr",
+        "respaldo_mayo": "https://drive.google.com/drive/folders/1o0HaDL-8FkGrt2TvumfbsrB5Orqf9PdG?usp=drive_link",
+        "respaldo_junio": "https://drive.google.com/drive/folders/1ixWVseZv0RZ_chF1lkkWBdBbsCFCzWbu?usp=drive_link",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "RRHH MODULO -Integracion contable iniciar ( TI 100%)",
+        "peso": null,
+        "direccion": "Mayor mejor",
+        "meta": 1,
+        "esFraccionDirecta": false,
+        "abril": 0.5,
+        "mayo": 0.98,
+        "junio": 1,
+        "cumplimiento": 0.8266666666666667,
+        "nota": "Tarea de seguimiento (no pesa)",
+        "sinPeso": true,
+        "valorNum": 0.8266666666666667,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 0.8266666666666667
+      },
+      {
+        "kpi": "Cierre mensual Comercial 10 de cada mes",
+        "peso": 0.2,
+        "direccion": "Mayor mejor",
+        "meta": 0.1,
+        "esFraccionDirecta": false,
+        "abril": 0.2,
+        "mayo": 0.2,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": null,
+        "sinPeso": false,
+        "valorNum": 0.4666666666666666,
+        "fecha_entrega_abril": "10/05/2026",
+        "fecha_entrega_mayo": "10/06/2026",
+        "fecha_entrega_junio": "10/07/2026",
+        "respaldo_abril": "https://docs.google.com/spreadsheets/d/1BZXouBComlCGBCRzmREk_caRH2_ujfMu/edit?usp=drive_link&ouid=116872041149205063859&rtpof=true&sd=true",
+        "respaldo_mayo": "https://docs.google.com/spreadsheets/d/1NRlQITXMITLZFatWwd-w30c2EGq8DX1t/edit?usp=drive_link&ouid=116872041149205063859&rtpof=true&sd=true",
+        "respaldo_junio": "https://docs.google.com/spreadsheets/d/1g2ya1hs9lkPyhwtJXNO65TtEKRBcmGcB/edit?usp=drive_link&ouid=116872041149205063859&rtpof=true&sd=true",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 4.666666666666666
+      },
+      {
+        "kpi": "Cumplimiento legal y fiscal 100%/ mensual ",
+        "peso": 0.2,
+        "direccion": "Mayor mejor",
+        "meta": 0.1,
+        "esFraccionDirecta": false,
+        "abril": 0.2,
+        "mayo": 0.2,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Meta sugerida del título — confirmar",
+        "sinPeso": false,
+        "valorNum": 0.4666666666666666,
+        "fecha_entrega_abril": "10/05/2026",
+        "fecha_entrega_mayo": "10/06/2026",
+        "fecha_entrega_junio": "10/07/2026",
+        "respaldo_abril": "",
+        "respaldo_mayo": "https://drive.google.com/drive/folders/1Vt0FMj0xnwhWo11lWLEg1zObuiq9ZDQT?usp=drive_link",
+        "respaldo_junio": "https://drive.google.com/drive/folders/1PCLL3eBZLKE1_NYFs9jKducPNmv7-faH?usp=drive_link",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 4.666666666666666
+      },
+      {
+        "kpi": "Composicion de cuentas del Pasivo-Activo 30-04-26",
+        "peso": 0.1,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": null,
+        "sinPeso": false,
+        "valorNum": 1,
+        "fecha_entrega_abril": "30/04/2026",
+        "fecha_entrega_mayo": "30/04/2026",
+        "fecha_entrega_junio": "30/04/2026",
+        "respaldo_abril": "https://drive.google.com/drive/folders/1Oc-Kmcgp63i6QjB06V1IRsgQkAOI8PZh?usp=drive_link",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "Cierre Balance trimestral 30-04-26",
+        "peso": 0.4,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": null,
+        "sinPeso": false,
+        "valorNum": 1,
+        "fecha_entrega_abril": "30/04/2026",
+        "fecha_entrega_mayo": "30/04/2026",
+        "fecha_entrega_junio": "30/04/2026",
+        "respaldo_abril": "https://docs.google.com/spreadsheets/d/1MbImiB51GXFSnvJfHZHqGCbQUP1DxGhc/edit?usp=drive_link&ouid=116872041149205063859&rtpof=true&sd=true",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      }
+    ],
+    "criterios_evaluacion": "CONTABILIDAD — Criterios de Evaluación Q2 2026\nEvaluación: Cumplimiento de calendario de presentación\n• Cierre balance comercial contable: al 10 de cada mes, es a mes cerrado por ejemplo lo de mayo se presenta el 10/06\n  - 100% conciliaciones bancarias dentro de 20 días de cierre (Hasta el 20)\npara el cierre de abril se otorgó días de gracias por la migración parcial \n  - Saldo de proveedores conciliado al 100% (0 diferencias)\n  - Asientos de nómina y proveedores sin errores\n  - Reporte de varianzas >1M documentadas\n• Documentación: 100% de movimientos >1M con respaldo (factura, recibo, comprobante)\n• Tolerancia: máximo 0.5% de diferencia bancaria (se justifica en reporte)\n• Auditoría: Liliana entrega comprobantes ordenados por fecha y concepto\n• Validación: Alba revisa 20% aleatorio de movimientos cada mes",
+    "bono_sin_castigo": 3960000,
+    "castigo_monto": 0
+  },
+  {
+    "area": "Finanzas",
+    "persona": "Jorge Bogado",
+    "salario": 24000000,
+    "peso_resuelto": 1,
+    "logrado": 0.595224358974359,
+    "peso_pendiente": 0,
+    "bono": 4285615.384615385,
+    "estado": "OK PARA EVALUAR",
+    "kpis": [
+      {
+        "kpi": "10 De cada mes conciliaciones bancarias - Conciliaciones de TD-TC Y Control de ingresos en Gral. ",
+        "peso": null,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Tarea de seguimiento (no pesa)",
+        "sinPeso": true,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "Flujo de caja mensual ",
+        "peso": null,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Tarea de seguimiento (no pesa)",
+        "sinPeso": true,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "Rentabilidad Neta 11,2%",
+        "peso": 0.5,
+        "direccion": "Mayor mejor",
+        "meta": 0.112,
+        "esFraccionDirecta": false,
+        "abril": 0.1064,
+        "mayo": 0.0956,
+        "junio": 0.0598,
+        "cumplimiento": 0.7791666666666667,
+        "nota": "Meta sugerida del título — confirmar · Re-escalado ÷100 en: Abril, Junio",
+        "sinPeso": false,
+        "valorNum": 0.08726666666666667,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 0.7791666666666667
+      },
+      {
+        "kpi": "Conciliaciones de otras plataformas ",
+        "peso": null,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Tarea de seguimiento (no pesa)",
+        "sinPeso": true,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "Flujo de caja diario 100% actualizado",
+        "peso": null,
+        "direccion": "Mayor mejor",
+        "meta": 1,
+        "esFraccionDirecta": false,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Tarea de seguimiento (no pesa)",
+        "sinPeso": true,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "Gastos ↓ 10% vs mes año anterior",
+        "peso": null,
+        "direccion": "Menor mejor",
+        "meta": 1,
+        "esFraccionDirecta": false,
+        "abril": 0.150410788960767,
+        "mayo": 0.150410788960767,
+        "junio": 0.150410788960767,
+        "cumplimiento": 1,
+        "nota": "Tarea de seguimiento (no pesa)",
+        "sinPeso": true,
+        "valorNum": 0.150410788960767,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 6.648459242247834
+      },
+      {
+        "kpi": "Descuentos financieros capturados ↑ 50%",
+        "peso": 0.3,
+        "direccion": "Mayor mejor",
+        "meta": 0.5,
+        "esFraccionDirecta": false,
+        "abril": 0.3,
+        "mayo": 0.3,
+        "junio": 0.3,
+        "cumplimiento": 0.6,
+        "nota": "Meta sugerida del título — confirmar",
+        "sinPeso": false,
+        "valorNum": 0.3,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 0.6
+      },
+      {
+        "kpi": "Costos financieros ↓10%",
+        "peso": 0.2,
+        "direccion": "Menor mejor",
+        "meta": 0.1,
+        "esFraccionDirecta": false,
+        "abril": 0.8,
+        "mayo": 0.8,
+        "junio": 0.74,
+        "cumplimiento": 0.12820512820512822,
+        "nota": "Meta sugerida del título — confirmar",
+        "sinPeso": false,
+        "valorNum": 0.7799999999999999,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 0.12820512820512822
+      },
+      {
+        "kpi": "EEFF Ejecutado vs proyectados mensual 30/04",
+        "peso": null,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": null,
+        "mayo": 1.0237,
+        "junio": 0.85,
+        "cumplimiento": 0.93685,
+        "nota": "Tarea de seguimiento (no pesa)",
+        "sinPeso": true,
+        "valorNum": 0.93685,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 0.93685
+      },
+      {
+        "kpi": "Forecast de flujo 85% precisión al cierre del semestre",
+        "peso": null,
+        "direccion": "Mayor mejor",
+        "meta": 0.85,
+        "esFraccionDirecta": false,
+        "abril": null,
+        "mayo": 0.9603,
+        "junio": 0.81,
+        "cumplimiento": 1,
+        "nota": "Tarea de seguimiento (no pesa)",
+        "sinPeso": true,
+        "valorNum": 0.8851500000000001,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1.0413529411764708
+      }
+    ],
+    "criterios_evaluacion": "FINANZAS — Criterios de Evaluación Q2 2026\nEvaluación: Cumplimiento de calendario + resultado\n• Rentabilidad neta: alcanzar X% del presupuesto (según meta aprobada)\n• Costos financieros: reducción mínimo 10% vs mes anterior\n• Flujo de caja proyectado: entrega 5 días antes de cierre (antes del 25)\n• Posición diaria de caja: validación antes de 12 PM cada día hábil\n  - Reporte 5 líneas con: saldo anterior, movimientos, saldo actual, proyección\n• Análisis de varianza: si desviación >5% vs presupuesto, justificación escrita\n• Documentación: respaldo de cálculos y reconciliaciones\n• Auditoría: Alba revisa proyecciones vs real cada trimestre",
+    "bono_sin_castigo": 4285615.384615385,
+    "castigo_monto": 0
+  },
+  {
+    "area": "Administracion",
+    "persona": "Norma Martinez",
+    "salario": 19000000,
+    "peso_resuelto": 1,
+    "logrado": 0.9812500000000002,
+    "peso_pendiente": 0,
+    "bono": 5593125.000000001,
+    "estado": "OK PARA EVALUAR",
+    "kpis": [
+      {
+        "kpi": "Morosidad = >5%",
+        "peso": 0.3,
+        "direccion": "Menor mejor",
+        "meta": 0.05,
+        "esFraccionDirecta": false,
+        "abril": 0.06,
+        "mayo": 0.05,
+        "junio": 0.05,
+        "cumplimiento": 0.9375,
+        "nota": "Meta sugerida del título — confirmar",
+        "sinPeso": false,
+        "valorNum": 0.05333333333333334,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "https://drive.google.com/file/d/1gYFQtdRpXNyN4u708qPfXEo88PHtLRuM/view?usp=drive_link",
+        "respaldo_mayo": "https://drive.google.com/file/d/1rqTDGpGQycJLq06snSxAH5Tu_BXo2DuV/view?usp=drive_link",
+        "respaldo_junio": "https://drive.google.com/file/d/1czdMhBjw5M6H95n6O7agWHvH2HqtEO_p/view?usp=drive_link",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 0.9375
+      },
+      {
+        "kpi": "50% proveedores conciliados ",
+        "peso": 0.2,
+        "direccion": "Mayor mejor",
+        "meta": 0.5,
+        "esFraccionDirecta": false,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Meta sugerida del título — confirmar",
+        "sinPeso": false,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "https://drive.google.com/drive/folders/1gl-cly7rbg51wopfkBvr6t4rv7nwcYV9?usp=drive_link",
+        "respaldo_mayo": "https://drive.google.com/drive/folders/1gl-cly7rbg51wopfkBvr6t4rv7nwcYV9?usp=drive_link",
+        "respaldo_junio": "https://drive.google.com/drive/folders/1gl-cly7rbg51wopfkBvr6t4rv7nwcYV9?usp=drive_link",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 2
+      },
+      {
+        "kpi": "Alquileres ->5%",
+        "peso": 0.1,
+        "direccion": "Menor mejor",
+        "meta": 0.05,
+        "esFraccionDirecta": false,
+        "abril": 0.031,
+        "mayo": 0.0271,
+        "junio": 0.0315,
+        "cumplimiento": 1,
+        "nota": "Meta sugerida del título — confirmar",
+        "sinPeso": false,
+        "valorNum": 0.029866666666666666,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "https://docs.google.com/spreadsheets/d/1Ft8fQDl1mfD7dt-a0sr9RqcSW5QZSBC_/edit?usp=drive_link&ouid=116872041149205063859&rtpof=true&sd=true",
+        "respaldo_mayo": "https://docs.google.com/spreadsheets/d/1Ijhp2fn7gdTX5Urh_PkdPy7zdLwVjwQG/edit?usp=drive_link&ouid=116872041149205063859&rtpof=true&sd=true",
+        "respaldo_junio": "https://docs.google.com/spreadsheets/d/1o-N4YjISIaFdfqmB9FOTs-yuchgigKEx/edit?usp=drive_link&ouid=116872041149205063859&rtpof=true&sd=true",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1.674107142857143
+      },
+      {
+        "kpi": "Disminucion del 10% de gastos ",
+        "peso": 0.3,
+        "direccion": "Mayor mejor",
+        "meta": 0.1,
+        "esFraccionDirecta": false,
+        "abril": 0.150410788960767,
+        "mayo": 0.150410788960767,
+        "junio": 0.150410788960767,
+        "cumplimiento": 1,
+        "nota": "Meta sugerida del título — confirmar",
+        "sinPeso": false,
+        "valorNum": 0.150410788960767,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "https://docs.google.com/spreadsheets/d/10pAeS6RqjKehfdYDeRYdsa9DP-6qE4g1/edit?usp=sharing&ouid=116872041149205063859&rtpof=true&sd=true",
+        "respaldo_mayo": "https://docs.google.com/spreadsheets/d/10pAeS6RqjKehfdYDeRYdsa9DP-6qE4g1/edit?usp=sharing&ouid=116872041149205063859&rtpof=true&sd=true",
+        "respaldo_junio": "https://docs.google.com/spreadsheets/d/10pAeS6RqjKehfdYDeRYdsa9DP-6qE4g1/edit?usp=sharing&ouid=116872041149205063859&rtpof=true&sd=true",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1.50410788960767
+      },
+      {
+        "kpi": "Conciliacion de Tienda Naranja",
+        "peso": 0.1,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": null,
+        "sinPeso": false,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "https://docs.google.com/spreadsheets/d/18PIpAHFrBwnGRJptvE5U6C6smK0L_ZuB/edit?usp=drive_link&ouid=116872041149205063859&rtpof=true&sd=true",
+        "respaldo_mayo": "https://docs.google.com/spreadsheets/d/1SPXJuUyDkfO3UCZWuzoxZvSoPRQtBew4/edit?usp=drive_link&ouid=116872041149205063859&rtpof=true&sd=true",
+        "respaldo_junio": "https://docs.google.com/spreadsheets/d/1eTHsdMM1KBy7wo0WrQRylOLM2I5X9bDV/edit?usp=drive_link&ouid=116872041149205063859&rtpof=true&sd=true",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "Presentacion quincenal de reportes Ventas sobre debajo del costo",
+        "peso": null,
+        "direccion": "Menor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Tarea de seguimiento (no pesa)",
+        "sinPeso": true,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "100% Provision de insumos",
+        "peso": null,
+        "direccion": "Mayor mejor",
+        "meta": 1,
+        "esFraccionDirecta": false,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Tarea de seguimiento (no pesa)",
+        "sinPeso": true,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      }
+    ],
+    "criterios_evaluacion": "ADMINISTRACIÓN — Criterios de Evaluación Q2 2026\nEvaluación: Cumplimiento de calendario + control\n• Pago a proveedores: 100% dentro de plazo máximo 30 días, antes del 30 de mes\n  - Comprobantes de pago documentados y ordenados\n  - Conciliación con Contabilidad (0 diferencias)\n• Reducción de gastos: mantener 10% vs presupuesto (documentado en reporte)\n• Seguros: cobertura 100% vigente, renovaciones antes de vencer\n  - Pólizas archivadas y accesibles para auditoría\n• Contratos: cumplimiento 100%, sin incumplimientos\n  - Matriz de contratos activa y revisada (mensual)\n  - Alertas de vencimiento (30 días antes)\n• Riesgos operativos: matriz actualizada cada mes con:\n  - Identificación de riesgos por área\n  - Mitigation plan\n  - Responsable de ejecución\n• Reportes: antes del 10 de cada mes\n• Auditoría: Alba revisa contratos y pólizas cada trimestre",
+    "bono_sin_castigo": 5593125.000000001,
+    "castigo_monto": 0
+  },
+  {
+    "area": "RRHH",
+    "persona": "Nilsa Gamarra",
+    "salario": 12000000,
+    "peso_resuelto": 1,
+    "logrado": 1,
+    "peso_pendiente": 0,
+    "bono": 3600000,
+    "estado": "OK PARA EVALUAR",
+    "kpis": [
+      {
+        "kpi": "Integracion contable iniciar ( TI 100%)",
+        "peso": 0.4,
+        "direccion": "Mayor mejor",
+        "meta": 0.1,
+        "esFraccionDirecta": false,
+        "abril": 0.15,
+        "mayo": 0.98,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Meta sugerida del título — confirmar",
+        "sinPeso": false,
+        "valorNum": 0.71,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "https://drive.google.com/drive/folders/1TY4QlsNoIEvi5iAUFOi8tdFxi9MO69Nr?usp=drive_link",
+        "respaldo_mayo": "https://drive.google.com/drive/folders/1TY4QlsNoIEvi5iAUFOi8tdFxi9MO69Nr?usp=drive_link",
+        "respaldo_junio": "https://drive.google.com/drive/folders/1TY4QlsNoIEvi5iAUFOi8tdFxi9MO69Nr?usp=drive_link",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 7.1
+      },
+      {
+        "kpi": "Planilla salarial <7%",
+        "peso": 0.2,
+        "direccion": "Menor mejor",
+        "meta": 0.07,
+        "esFraccionDirecta": false,
+        "abril": 0.0503,
+        "mayo": 0.051,
+        "junio": 0.042,
+        "cumplimiento": 1,
+        "nota": "Meta sugerida del título — confirmar",
+        "sinPeso": false,
+        "valorNum": 0.04776666666666667,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "https://drive.google.com/drive/folders/1OIzapAjPrAiKiIWYP6Mh8MSmiEw1NYgC?usp=drive_link",
+        "respaldo_mayo": "https://drive.google.com/drive/folders/1cFQIbcit6ex8C8flTTao6hTWBDK0hZaC?usp=drive_link",
+        "respaldo_junio": "https://drive.google.com/drive/folders/11jxfL8ljQfWII0bCsn0VQg8EBjqpt6Z1?usp=drive_link",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1.465457083042568
+      },
+      {
+        "kpi": "Recibos pagos de salarios firmados al 100%",
+        "peso": 0.1,
+        "direccion": "Mayor mejor",
+        "meta": 1,
+        "esFraccionDirecta": false,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Meta sugerida del título — confirmar",
+        "sinPeso": false,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "https://drive.google.com/drive/folders/1OIzapAjPrAiKiIWYP6Mh8MSmiEw1NYgC?usp=drive_link",
+        "respaldo_mayo": "https://drive.google.com/drive/folders/1cFQIbcit6ex8C8flTTao6hTWBDK0hZaC?usp=drive_link",
+        "respaldo_junio": "https://drive.google.com/drive/folders/11jxfL8ljQfWII0bCsn0VQg8EBjqpt6Z1?usp=drive_link",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "Reporte comunicaciones IPS/MTESS 100%",
+        "peso": 0.1,
+        "direccion": "Mayor mejor",
+        "meta": 1,
+        "esFraccionDirecta": false,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Meta sugerida del título — confirmar",
+        "sinPeso": false,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "Cumplimiento de plan de capacitacion realizados al 50% (4)",
+        "peso": 0.2,
+        "direccion": "Mayor mejor",
+        "meta": 0.5,
+        "esFraccionDirecta": false,
+        "abril": 0.3,
+        "mayo": 0.5,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Meta sugerida del título — confirmar",
+        "sinPeso": false,
+        "valorNum": 0.6,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "https://drive.google.com/drive/folders/15thq6Ns6JGUImEaCS3uQ28u0gMeLfrKY?usp=drive_link",
+        "respaldo_mayo": "https://drive.google.com/drive/folders/15thq6Ns6JGUImEaCS3uQ28u0gMeLfrKY?usp=drive_link",
+        "respaldo_junio": "https://drive.google.com/drive/folders/15thq6Ns6JGUImEaCS3uQ28u0gMeLfrKY?usp=drive_link",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1.2
+      }
+    ],
+    "criterios_evaluacion": "RRHH — Criterios de Evaluación Q2 2026\nEvaluación: Cumplimiento de calendario de nómina\n• Liquidación de salarios: antes del 3 de cada mes\n  - 100% de colaboradores con recibo firmado dentro de 3 días\n  - Cálculo de aportes correcto (AFILIACIÓN, IPS, AFP verificados)\n  - 0 errores en descuentos (anticipo, deuda, etc.)\n• Documentación: expediente de cada persona al 100%\n  - Contrato actualizado\n  - Cédula vigente (fotocopia)\n  - Aviso de entrada/salida (si aplica)\n  - Constancia de capacitación\n• Nómina sin reclamos: si hay reclamo por sueldo/descuento, resolver en 48 horas\n• Capacitación: plan anual actualizado (sin carga horaria específica)\n  - Llevar registro de asistencia\n  - Documentar temas y fechas\n• Reportes: resumen de liquidación y cambios de personal antes del 3\n• Auditoría: Alba revisa expedientes 20% aleatorio cada trimestre",
+    "bono_sin_castigo": 3600000,
+    "castigo_monto": 0
+  },
+  {
+    "area": "Tesoreria",
+    "persona": "Hilda Escobar",
+    "salario": 6000000,
+    "peso_resuelto": 1,
+    "logrado": 1,
+    "peso_pendiente": 0,
+    "bono": 1800000,
+    "estado": "OK PARA EVALUAR",
+    "kpis": [
+      {
+        "kpi": "100% conciliaciones automáticas",
+        "peso": 0.1,
+        "direccion": "Mayor mejor",
+        "meta": 1,
+        "esFraccionDirecta": false,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Meta sugerida del título — confirmar",
+        "sinPeso": false,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "https://drive.google.com/drive/folders/147jJHpv7yJRXCR68_GYHm1c8kgjY6wCv?usp=drive_link",
+        "respaldo_mayo": "https://drive.google.com/drive/folders/1Qmhm8FwNZl1RgqLyaSqgCBqnZ-X4gJ4O?usp=drive_link",
+        "respaldo_junio": "https://drive.google.com/drive/folders/1t-8H4xmkbv8G9vLyuYcrruwPqlNDrSQy?usp=drive_link",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "10 De cada mes conciliaciones bancarias - Conciliaciones de TD-TC Y Control de ingresos en Gral. ",
+        "peso": 0.3,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": null,
+        "sinPeso": false,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "Flujo de caja mensual ",
+        "peso": 0.3,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": null,
+        "sinPeso": false,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "https://docs.google.com/spreadsheets/d/1pW73ZzbAnrT9kMJq5omvqI3c_1QFzldE/edit?usp=drive_link&ouid=116872041149205063859&rtpof=true&sd=true",
+        "respaldo_mayo": "https://docs.google.com/spreadsheets/d/1Q08FLzQwj7rqvV45e_mRiG5Rybqx14GT/edit?usp=drive_link&ouid=116872041149205063859&rtpof=true&sd=true",
+        "respaldo_junio": "https://docs.google.com/spreadsheets/d/1rV10x6l3Y1071-2A5Yv7BBUbLQOf126w/edit?usp=drive_link&ouid=116872041149205063859&rtpof=true&sd=true",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "Conciliaciones de otras plataformas ",
+        "peso": 0.1,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": null,
+        "sinPeso": false,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "https://drive.google.com/file/d/1keGaYD2xdDJAm4knDEaqepajrZ5Jolkv/view?usp=drive_link",
+        "respaldo_mayo": "https://drive.google.com/file/d/1TwswrKhs4aUl_BdBIwGaZ3JyhuoPV-DO/view?usp=drive_link",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "Flujo de caja diario 100% actualizado",
+        "peso": 0.2,
+        "direccion": "Mayor mejor",
+        "meta": 1,
+        "esFraccionDirecta": false,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Meta sugerida del título — confirmar",
+        "sinPeso": false,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "https://docs.google.com/spreadsheets/d/1ZQv_EilWM2vtAFmA2xVF_CJJMkouxMqG/edit?usp=drive_link&ouid=116872041149205063859&rtpof=true&sd=true",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "Cero pagos fuera de políticas",
+        "peso": null,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": false,
+        "abril": null,
+        "mayo": null,
+        "junio": null,
+        "cumplimiento": null,
+        "nota": "Tarea de seguimiento (no pesa)",
+        "sinPeso": true,
+        "valorNum": null,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": null
+      }
+    ],
+    "criterios_evaluacion": "TESORERÍA — Criterios de Evaluación Q2 2026\nEvaluación: Cumplimiento 100% + calendar\n• Conciliación de recaudaciones: 100% al día siguiente de cobro\n  - 12 medios de cobros reconciliados completamente\n  - 0 diferencias (tolerancia CERO)\n  - Reporte diario antes de 12 PM\n• Caja chica: cuadre diario sin faltante\n  - Comprobantes para cada gasto\n  - Cierre y arqueo diario (firmado)\n• Depósitos al banco: máximo 24 horas después de cobro\n  - Constancia de depósito archivada\n  - Reconciliación con extracto bancario\n• Cierre de tesorería: antes de 12 PM cada día hábil\n  - Posición de caja actualizada\n  - Pendientes del día identificados\n• Documentación: 0 movimientos sin respaldo\n  - Recibos, constancias, comprobantes ordenados\n• Auditoría: Alba revisa 100% de conciliaciones (diaria)",
+    "bono_sin_castigo": 1800000,
+    "castigo_monto": 0
+  },
+  {
+    "area": "Auditoria",
+    "persona": "Alba Vera",
+    "salario": 10000000,
+    "peso_resuelto": 1,
+    "logrado": 1,
+    "peso_pendiente": 0,
+    "bono": 3000000,
+    "estado": "OK PARA EVALUAR",
+    "kpis": [
+      {
+        "kpi": "Tesorería: seguimiento a conciliaciones y ajustes automáticos. PIDIERON PRORROGA ",
+        "peso": 0.1,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": null,
+        "sinPeso": false,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "https://drive.google.com/drive/folders/147jJHpv7yJRXCR68_GYHm1c8kgjY6wCv?usp=drive_link",
+        "respaldo_mayo": "https://drive.google.com/drive/folders/1Qmhm8FwNZl1RgqLyaSqgCBqnZ-X4gJ4O?usp=drive_link",
+        "respaldo_junio": "https://drive.google.com/drive/folders/1t-8H4xmkbv8G9vLyuYcrruwPqlNDrSQy?usp=drive_link",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "Contabilidad: control de cuentas críticas (proveedores, anticipos, bancos).",
+        "peso": 0.2,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": null,
+        "sinPeso": false,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "https://drive.google.com/drive/folders/16qba2TzEGKmsQugQMFLj3inKK5uB4jVg?usp=drive_link",
+        "respaldo_mayo": "https://drive.google.com/drive/folders/1hHlVTU3mU3fYRMalI_WnBMeU-Gp54fui?usp=drive_link",
+        "respaldo_junio": "https://drive.google.com/drive/folders/1xhQQcVOFivyjPJ7n5mcxGf8FXgB-tgFf?usp=drive_link",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "Recursos Humanos: revisión de beneficios, vacaciones y cargas sociales.",
+        "peso": 0.2,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": null,
+        "sinPeso": false,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "https://drive.google.com/drive/folders/1GnQWbvn01NgdEDj4IxoChu21CbJg7AKl?usp=drive_link",
+        "respaldo_mayo": "https://drive.google.com/drive/folders/1SR5PJ0zYh9Z_ETore1GIUIAmkTmLIMZ8?usp=drive_link",
+        "respaldo_junio": "https://drive.google.com/drive/folders/1GpYJp-ZFnGHIhOSjOLKwtxZbnDrOPSyU?usp=drive_link",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "Inventarios: ejecución y cierre de inventarios físicos (al menos 95% tiendas).",
+        "peso": 0.1,
+        "direccion": "Mayor mejor",
+        "meta": 0.95,
+        "esFraccionDirecta": false,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Meta sugerida del título — confirmar",
+        "sinPeso": false,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "https://docs.google.com/spreadsheets/d/1CDq0oB6Jpu9XR0ycMu1Xh72gw94MW5iA/edit?usp=drive_link&ouid=116872041149205063859&rtpof=true&sd=true",
+        "respaldo_mayo": "https://docs.google.com/spreadsheets/d/1CDq0oB6Jpu9XR0ycMu1Xh72gw94MW5iA/edit?usp=drive_link&ouid=116872041149205063859&rtpof=true&sd=true",
+        "respaldo_junio": "https://docs.google.com/spreadsheets/d/1CDq0oB6Jpu9XR0ycMu1Xh72gw94MW5iA/edit?usp=drive_link&ouid=116872041149205063859&rtpof=true&sd=true",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1.0526315789473684
+      },
+      {
+        "kpi": "Administración: control de gastos y contratos de servicios.",
+        "peso": 0.1,
+        "direccion": "Menor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": null,
+        "sinPeso": false,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "https://drive.google.com/drive/folders/16PL_X_ytyWfoJDByUZS_tNmlCd9-GHOY?usp=drive_link",
+        "respaldo_mayo": "https://drive.google.com/drive/folders/16PL_X_ytyWfoJDByUZS_tNmlCd9-GHOY?usp=drive_link",
+        "respaldo_junio": "https://drive.google.com/drive/folders/16PL_X_ytyWfoJDByUZS_tNmlCd9-GHOY?usp=drive_link",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "RRHH MODULO -Integracion contable iniciar ",
+        "peso": null,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Tarea de seguimiento (no pesa)",
+        "sinPeso": true,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "Tesorería y Ventas: control de recaudaciones versus plataformas digitales; detección de diferencias.",
+        "peso": 0.3,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": null,
+        "sinPeso": false,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "https://drive.google.com/drive/folders/147jJHpv7yJRXCR68_GYHm1c8kgjY6wCv?usp=drive_link",
+        "respaldo_mayo": "https://drive.google.com/drive/folders/1Qmhm8FwNZl1RgqLyaSqgCBqnZ-X4gJ4O?usp=drive_link",
+        "respaldo_junio": "https://drive.google.com/drive/folders/1t-8H4xmkbv8G9vLyuYcrruwPqlNDrSQy?usp=drive_link",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      }
+    ],
+    "criterios_evaluacion": "AUDITORÍA INTERNA — Criterios de Evaluación Q2 2026\nEvaluación: Cobertura + Documentación\n• Plan de auditoría: 8-10 áreas por mes\n  - Inventarios: auditoría con 2 personas, selectiva random (mínimo 10 SKUs)\n  - Áreas rotativas: Contabilidad, Tesorería, RRHH, Compras, TI, Marketing, Admin, Comercial\n• Completitud: auditoría terminada en plazo pactado (máximo 5 días hábiles)\n• Documentación de hallazgos:\n  - Foto o evidencia visual (si aplica)\n  - Referencia de documento revisado (fecha, código)\n  - Descripción clara del hallazgo\n  - Clasificación: CRÍTICO, ALTO, MEDIO, BAJO\n• Reportes: antes del 5 del mes siguiente\n  - Resumen ejecutivo: máximo 2 líneas\n  - Detalle: tabla de hallazgos\n  - Recomendación y follow-up\n• Dashboard: riesgos por área actualizado mensualmente\n• Validación de criterios: verificar que cada responsable tenga criterios creíbles y auditables\n• Auditoría: Auto-evaluación de metodología (trimestral)",
+    "bono_sin_castigo": 3000000,
+    "castigo_monto": 0
+  },
+  {
+    "area": "TI",
+    "persona": "Diego Gamarra",
+    "salario": 15000000,
+    "peso_resuelto": 1,
+    "logrado": 1,
+    "peso_pendiente": 0,
+    "bono": 4500000,
+    "estado": "OK PARA EVALUAR",
+    "kpis": [
+      {
+        "kpi": "RRHH MODULO -Integracion contable iniciar ",
+        "peso": 0.5,
+        "direccion": "Mayor mejor",
+        "meta": 0.1,
+        "esFraccionDirecta": false,
+        "abril": 0.15,
+        "mayo": 0.98,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": null,
+        "sinPeso": false,
+        "valorNum": 0.71,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 7.1
+      },
+      {
+        "kpi": "Marcacion sitematizadas- descuentos automaticos ",
+        "peso": null,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": 0.45,
+        "mayo": 0.75,
+        "junio": 0.9,
+        "cumplimiento": 0.7000000000000001,
+        "nota": "Tarea de seguimiento (no pesa)",
+        "sinPeso": true,
+        "valorNum": 0.7000000000000001,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 0.7000000000000001
+      },
+      {
+        "kpi": "Adecuacion de base de datos, formularios y reportes para el uso del sistema s/ division estrategica ",
+        "peso": 0.5,
+        "direccion": "Mayor mejor",
+        "meta": 0.1,
+        "esFraccionDirecta": false,
+        "abril": 0.45,
+        "mayo": 0.9,
+        "junio": 0.95,
+        "cumplimiento": 1,
+        "nota": null,
+        "sinPeso": false,
+        "valorNum": 0.7666666666666666,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 7.666666666666666
+      },
+      {
+        "kpi": "Asientos contables direccionados por Sucursal ",
+        "peso": null,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Tarea de seguimiento (no pesa)",
+        "sinPeso": true,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "Generacion de Tiket ( 100% a respuestas urgentes)",
+        "peso": null,
+        "direccion": "Mayor mejor",
+        "meta": 1,
+        "esFraccionDirecta": false,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Tarea de seguimiento (no pesa)",
+        "sinPeso": true,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "Descarga de datos en Contabilidad",
+        "peso": null,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": 1,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Tarea de seguimiento (no pesa)",
+        "sinPeso": true,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      }
+    ],
+    "criterios_evaluacion": "TI — Criterios de Evaluación Q2 2026\nEvaluación: Cumplimiento de calendario + operación\n• Tickets de soporte:\n  - Críticos: máximo 2 horas de respuesta (máximo 8 horas resolución)\n  - Normales: máximo 24 horas de respuesta\n  - Reporte de tickets resueltos antes del 10 de cada mes\n• Proyectos: cumplir hito semanal vs plan\n  - Plan detallado con hitos (entregable de julio)\n  - Reporte de avance cada viernes\n  - Justificación si hay atraso >1 semana\n• Seguridad: 0 incidentes de acceso no autorizado\n  - Auditoría de permisos (mensual)\n  - Logs de acceso revisados\n• Respaldo de datos: verificación semanal de integridad\n  - Reporte de status cada lunes\n  - Prueba de recuperación (trimestral)\n• Disponibilidad de sistemas: mínimo 99% (máximo 7 horas/mes de downtime)\n  - Monitoreo y alertas activas\n  - Reporte de incidentes\n• Calendarios: cumplir con las actualizaciones programadas (coordinar con áreas)\n• Auditoría: Alba revisa logs de acceso y tickets cada mes",
+    "bono_sin_castigo": 4500000,
+    "castigo_monto": 0
+  },
+  {
+    "area": "Marketing",
+    "persona": "Michele Annahas",
+    "salario": 18000000,
+    "peso_resuelto": 1,
+    "logrado": 0.9603999999999999,
+    "peso_pendiente": 0,
+    "bono": 5186160,
+    "estado": "OK PARA EVALUAR",
+    "kpis": [
+      {
+        "kpi": "Porcentajes de ventas financiadas ",
+        "peso": 0.15,
+        "direccion": "Mayor mejor",
+        "meta": 0.025,
+        "esFraccionDirecta": false,
+        "abril": 0.0245,
+        "mayo": 0.0133,
+        "junio": 0.0174,
+        "cumplimiento": 0.736,
+        "nota": "Meta confirmada por Alba (5% del total de ventas, según Q1) · Re-escalado ÷100 en: Abril",
+        "sinPeso": false,
+        "valorNum": 0.0184,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "https://docs.google.com/presentation/d/1PlBcZD1Umxsu8b_KtSU34sz4d690CQw7/edit?usp=drive_link&ouid=116872041149205063859&rtpof=true&sd=true",
+        "respaldo_mayo": "",
+        "respaldo_junio": "https://drive.google.com/file/d/19SrXSGlwjNgwDgxVWo0_vle2eKokIoWa/view?usp=drive_link",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 0.736
+      },
+      {
+        "kpi": "Tasa de recompra ",
+        "peso": 0.1,
+        "direccion": "Mayor mejor",
+        "meta": 0.1,
+        "esFraccionDirecta": false,
+        "abril": 0.1108,
+        "mayo": 11.6,
+        "junio": 11.8,
+        "cumplimiento": 1,
+        "nota": "Falta meta (monto/cantidad sin % en el título)",
+        "sinPeso": false,
+        "valorNum": 7.8369333333333335,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 78.36933333333333
+      },
+      {
+        "kpi": "ROAS real por campaña.",
+        "peso": 0.2,
+        "direccion": "Mayor mejor",
+        "meta": 0.1,
+        "esFraccionDirecta": false,
+        "abril": null,
+        "mayo": null,
+        "junio": 0.107,
+        "cumplimiento": 1,
+        "nota": "Línea base nueva (junio) — 100% logrado",
+        "sinPeso": false,
+        "valorNum": 0.107,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1.0699999999999998
+      },
+      {
+        "kpi": "CAC (costo de adquisicion de clientes)",
+        "peso": 0.05,
+        "direccion": "Menor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": null,
+        "mayo": null,
+        "junio": 24655,
+        "cumplimiento": 1,
+        "nota": "Línea base nueva (junio) — 100% logrado",
+        "sinPeso": false,
+        "valorNum": 24655,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "Tasa de conversion de leads",
+        "peso": 0.25,
+        "direccion": "Mayor mejor",
+        "meta": 0.1,
+        "esFraccionDirecta": false,
+        "abril": 207.54,
+        "mayo": 0.3,
+        "junio": 0.3,
+        "cumplimiento": 1,
+        "nota": null,
+        "sinPeso": false,
+        "valorNum": 69.38000000000001,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 693.8000000000001
+      },
+      {
+        "kpi": "Ticket promedio",
+        "peso": 0.15,
+        "direccion": "Mayor mejor",
+        "meta": 0.15,
+        "esFraccionDirecta": false,
+        "abril": 0.096,
+        "mayo": 0.2904,
+        "junio": 0.15,
+        "cumplimiento": 1,
+        "nota": null,
+        "sinPeso": false,
+        "valorNum": 0.1788,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1.192
+      },
+      {
+        "kpi": "Efectividad sobre la inversion",
+        "peso": 0.1,
+        "direccion": "Mayor mejor",
+        "meta": 0.1,
+        "esFraccionDirecta": false,
+        "abril": 0.7,
+        "mayo": 0.64,
+        "junio": 0.39,
+        "cumplimiento": 1,
+        "nota": null,
+        "sinPeso": false,
+        "valorNum": 0.5766666666666667,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 5.766666666666667
+      }
+    ],
+    "criterios_evaluacion": "MARKETING — Criterios de Evaluación Q2 2026\nEvaluación: Resultado + Ejecución con calendario\n• ROAS por campaña: alcanzar mínimo 3:1 (baseline Q2 junio)\n  - Reporte de campaña: dentro de 3 días de finalización\n  - Reconciliación Google Ads vs Sistema de ventas (0 discrepancias)\n  - Documentación de gastos vs ingresos\n• CAC (costo de adquisición): sin máximo definido aún (en baseline junio)\n  - Calcular y documentar para futuras referencias\n  - Reporte mensual del CAC promedio\n• Tasa de recompra: establecer baseline en junio para comparativas futuras\n  - Clientes que repiten / clientes totales (%)\n  - Reporte mensual\n• Conversión de ventas financiadas: mínimo 5% del total\n  - Reporte mensual con % alcanzado\n  - Análisis de varianza si <5%\n• Plan de campaña: entrega antes del 25 del mes anterior\n  - Detalle de: objetivo, público, presupuesto, cronograma\n• Reportes: dentro de 3 días de finalización de cada campaña\n• Auditoría: Alba revisa reconciliación Google Ads vs ventas cada mes",
+    "bono_sin_castigo": 5186160,
+    "castigo_monto": 0
+  },
+  {
+    "area": "MATCH",
+    "persona": "CLM",
+    "salario": 22500000,
+    "peso_resuelto": 1,
+    "logrado": 0.929335,
+    "peso_pendiente": 0,
+    "bono": 6273011.25,
+    "estado": "OK PARA EVALUAR",
+    "kpis": [
+      {
+        "kpi": "Ventas totales ↑ igualar año 2025 (en ventas o margen)",
+        "peso": 0.2,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": null,
+        "mayo": 1.0494,
+        "junio": 1.288,
+        "cumplimiento": 1,
+        "nota": "Solo May-Jun (arrancó en mayo)",
+        "sinPeso": false,
+        "valorNum": 1.1687,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "Ticket promedio ↑10%",
+        "peso": 0.15,
+        "direccion": "Mayor mejor",
+        "meta": 0.1,
+        "esFraccionDirecta": false,
+        "abril": null,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Meta sugerida del título — confirmar · Solo May-Jun (arrancó en mayo)",
+        "sinPeso": false,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 10
+      },
+      {
+        "kpi": "Margen Bruto Mensual 50 %",
+        "peso": 0.2,
+        "direccion": "Mayor mejor",
+        "meta": 0.5,
+        "esFraccionDirecta": false,
+        "abril": null,
+        "mayo": 1.052,
+        "junio": 1.04,
+        "cumplimiento": 1,
+        "nota": "Meta sugerida del título — confirmar · Solo May-Jun (arrancó en mayo)",
+        "sinPeso": false,
+        "valorNum": 1.046,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 2.092
+      },
+      {
+        "kpi": "Reporte semanal de recorrido de tiendas fin de semana",
+        "peso": 0.1,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": null,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Solo May-Jun (arrancó en mayo)",
+        "sinPeso": false,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "Implementación ecommerce 100%",
+        "peso": 0.15,
+        "direccion": "Mayor mejor",
+        "meta": 1,
+        "esFraccionDirecta": false,
+        "abril": null,
+        "mayo": 0.6,
+        "junio": 1,
+        "cumplimiento": 0.8,
+        "nota": "Meta sugerida del título — confirmar · Solo May-Jun (arrancó en mayo)",
+        "sinPeso": false,
+        "valorNum": 0.8,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 0.8
+      },
+      {
+        "kpi": "Introducción de 2 nuevas líneas",
+        "peso": 0.1,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": null,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Solo May-Jun (arrancó en mayo)",
+        "sinPeso": false,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "Ventas de overstock: Gs. 170.000.000",
+        "peso": 0.1,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": null,
+        "mayo": 0.5599,
+        "junio": 0.6268,
+        "cumplimiento": 0.59335,
+        "nota": "Solo May-Jun (arrancó en mayo)",
+        "sinPeso": false,
+        "valorNum": 0.59335,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 0.59335
+      },
+      {
+        "kpi": "Capacitación en Analitycals",
+        "peso": null,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": null,
+        "mayo": 0.3,
+        "junio": 0.8,
+        "cumplimiento": 0.55,
+        "nota": "Tarea de seguimiento (no pesa)",
+        "sinPeso": true,
+        "valorNum": 0.55,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 0.55
+      },
+      {
+        "kpi": "Procesos Estandarizados 100%",
+        "peso": null,
+        "direccion": "Mayor mejor",
+        "meta": 1,
+        "esFraccionDirecta": false,
+        "abril": null,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Tarea de seguimiento (no pesa) · Re-escalado ÷100 en: Junio",
+        "sinPeso": true,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "Sistematización de procesos ,",
+        "peso": null,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": false,
+        "abril": null,
+        "mayo": null,
+        "junio": null,
+        "cumplimiento": null,
+        "nota": "Tarea de seguimiento (no pesa)",
+        "sinPeso": true,
+        "valorNum": null,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": null
+      },
+      {
+        "kpi": "Presupuesto mensual",
+        "peso": null,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": null,
+        "mayo": 0.53,
+        "junio": 0.61,
+        "cumplimiento": 0.5700000000000001,
+        "nota": "Tarea de seguimiento (no pesa)",
+        "sinPeso": true,
+        "valorNum": 0.5700000000000001,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 0.5700000000000001
+      },
+      {
+        "kpi": "Plan Mensual presentar el 15 de cada mes",
+        "peso": null,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": null,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Tarea de seguimiento (no pesa)",
+        "sinPeso": true,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "Seguimiento de alianzas con bancos",
+        "peso": null,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": false,
+        "abril": null,
+        "mayo": null,
+        "junio": null,
+        "cumplimiento": null,
+        "nota": "Tarea de seguimiento (no pesa)",
+        "sinPeso": true,
+        "valorNum": null,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": null
+      },
+      {
+        "kpi": "Realizar los acuerdos con proveedores",
+        "peso": null,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": null,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Tarea de seguimiento (no pesa)",
+        "sinPeso": true,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      },
+      {
+        "kpi": "Participación directa en producción de material visual (ejemplo sesiones de fotos)",
+        "peso": null,
+        "direccion": "Mayor mejor",
+        "meta": null,
+        "esFraccionDirecta": true,
+        "abril": null,
+        "mayo": 1,
+        "junio": 1,
+        "cumplimiento": 1,
+        "nota": "Tarea de seguimiento (no pesa)",
+        "sinPeso": true,
+        "valorNum": 1,
+        "fecha_entrega_abril": "",
+        "fecha_entrega_mayo": "",
+        "fecha_entrega_junio": "",
+        "respaldo_abril": "",
+        "respaldo_mayo": "",
+        "respaldo_junio": "",
+        "atrasado_abril": false,
+        "atrasado_mayo": false,
+        "atrasado_junio": false,
+        "valor_crudo": 1
+      }
+    ],
+    "criterios_evaluacion": "MATCH / CLM — Criterios de Evaluación Q2 2026\nEvaluación: Resultado + Proceso + Calendario\n• Procesos estandarizados: 100% de procedimientos documentados\n  - Manual de procedimientos actualizado (mensual)\n  - Checklist de calidad en cada orden\n  - Trazabilidad de cada venta\n• Volumen de ventas integradas: cumplir meta Q2 aprobada\n  - Reporte diario de órdenes recibidas y procesadas\n  - Análisis de varianza si <meta\n• Tasa de conversión: mínimo X% (definir con Comercial)\n  - Cálculo: órdenes aprobadas / órdenes recibidas\n  - Reporte mensual\n• Plazo de entrega: máximo 5 días hábiles desde orden aprobada\n  - Tracking de cada orden\n  - Justificación si atraso\n• Integración con Comercial: 0 discrepancias en data\n  - Conciliación semanal de órdenes\n  - Reporte de diferencias y resolución\n• Capacitación de equipo: plan actualizado (mensual)\n  - Registro de asistencia\n  - Temas cubiertos\n• Reportes: antes del 10 de cada mes\n  - Resumen de operación (volumen, plazo, conversión)\n  - Hallazgos y mejoras\n• Auditoría: Alba revisa 10% aleatorio de órdenes cada mes",
+    "bono_sin_castigo": 6273011.25,
+    "castigo_monto": 0
+  }
+];
 let dirty = false;
-let charts = {};
 let salariesHidden = false;
+let castigoGlobal = 5;
+let currentCriteriosPersona = null;
+let currentRespaldoKPI = null;
+let currentRespaldoMes = null;
+let charts = {};
+let criteriosExpandido = {};
+
+people.forEach(p => {
+  if (!p.criterios_evaluacion) p.criterios_evaluacion = "";
+  if (!p.bono_sin_castigo) p.bono_sin_castigo = 0;
+  if (!p.castigo_monto) p.castigo_monto = 0;
+  p.kpis.forEach(k => {
+    k.respaldo_abril = k.respaldo_abril || '';
+    k.respaldo_mayo = k.respaldo_mayo || '';
+    k.respaldo_junio = k.respaldo_junio || '';
+    k.fecha_entrega_abril = k.fecha_entrega_abril || '';
+    k.fecha_entrega_mayo = k.fecha_entrega_mayo || '';
+    k.fecha_entrega_junio = k.fecha_entrega_junio || '';
+  });
+});
 
 function pct(x){ return (x*100).toFixed(0)+'%'; }
 function gs(x){ return Math.round(x).toLocaleString('es-PY')+' Gs.'; }
@@ -124,44 +2597,165 @@ function badgeClass(c){
   return 'b-bad';
 }
 function estadoDot(estado){ return estado.indexOf('REVISAR')>=0 ? 'warn' : 'ok'; }
-function barColor(v){ if(v>=0.9) return '#3C7A57'; if(v>=0.6) return '#B8792E'; return '#AA4A3C'; }
 
-function recomputePersona(p){
+function estaAtrasado(fechaEntrega, mes, personaIdx) {
+  if (!fechaEntrega || !mes) return false;
+  const persona = people[personaIdx];
+  const kpi = persona.kpis.find(k => k.fecha_entrega_abril === fechaEntrega || 
+                                      k.fecha_entrega_mayo === fechaEntrega || 
+                                      k.fecha_entrega_junio === fechaEntrega);
+  
+  if (!kpi) return false;
+  
+  try {
+    const [d, m, y] = fechaEntrega.split('/');
+    const dia = parseInt(d);
+    
+    // Criterios específicos para Contabilidad (Liliana Rojas)
+    if (persona.persona === 'Liliana Rojas') {
+      if (kpi.kpi.includes('Conciliaciones')) {
+        return dia > 20;  // Hasta el 20
+      } else if (kpi.kpi.includes('Cierre') && !kpi.kpi.includes('Balance')) {
+        return dia > 10;  // Al 10
+      } else if (kpi.kpi.includes('Cumplimiento legal')) {
+        return dia > 10;  // Al 10
+      } else {
+        return false;  // Otros (Balance, Composición) son fechas fijas
+      }
+    }
+    
+    // Regla global para otros (5 del siguiente mes)
+    return dia > 5;
+    
+  } catch {
+    return false;
+  }
+}
+
+function recomputePersona(p, pidx){
   let num = 0, den = 0;
+  let tieneAtraso = false;
+  
   p.kpis.forEach(k=>{
+    k.atrasado_abril = estaAtrasado(k.fecha_entrega_abril, 'abril', pidx);
+    k.atrasado_mayo = estaAtrasado(k.fecha_entrega_mayo, 'mayo', pidx);
+    k.atrasado_junio = estaAtrasado(k.fecha_entrega_junio, 'junio', pidx);
+    if(k.atrasado_abril || k.atrasado_mayo || k.atrasado_junio) tieneAtraso = true;
+    
     const vals = [k.abril, k.mayo, k.junio].filter(v=>v!==null && v!==undefined && !isNaN(v));
     k.valorNum = vals.length ? vals.reduce((a,b)=>a+b,0)/vals.length : null;
     if(k.meta!==null && k.meta!==0 && k.valorNum!==null){
       let c = (k.direccion==='Menor mejor') ? (k.meta/k.valorNum) : (k.valorNum/k.meta);
+      k.valor_crudo = c;
       c = Math.min(1, Math.max(0, c));
       k.cumplimiento = c;
       num += k.peso*c; den += k.peso;
     } else if(k.esFraccionDirecta && k.valorNum!==null){
       let c = Math.min(1, Math.max(0, k.valorNum));
+      k.valor_crudo = c;
       k.cumplimiento = c;
       num += k.peso*c; den += k.peso;
     } else {
       k.cumplimiento = null;
+      k.valor_crudo = null;
     }
   });
-  const pesoTotal = p.kpis.reduce((s,k)=>s+k.peso,0);
+  
+  const pesoTotal = p.kpis.reduce((s,k)=>s+(k.peso||0),0);
   p.peso_resuelto = pesoTotal>0 ? den/pesoTotal : 0;
   p.logrado = den>0 ? num/den : 0;
   p.peso_pendiente = 1 - p.peso_resuelto;
-  p.bono = p.salario*3*0.10*p.logrado;
-  p.estado = p.peso_pendiente>0.15 ? 'REVISAR: mucho peso pendiente de meta' : 'OK PARA EVALUAR';
+  p.bono_sin_castigo = p.salario*3*0.10*p.logrado;
+  p.castigo_monto = tieneAtraso ? p.bono_sin_castigo * (castigoGlobal/100) : 0;
+  p.bono = p.bono_sin_castigo - p.castigo_monto;
+  p.estado = p.peso_pendiente>0.15 ? 'REVISAR: mucho peso pendiente' : 'OK PARA EVALUAR';
 }
 
-// direccion y esFraccionDirecta ya vienen calculados desde el archivo maestro
-people.forEach(p=>{ recomputePersona(p); });
+people.forEach((p,i)=>{ recomputePersona(p, i); });
+
+document.getElementById('closeCriterios').onclick = ()=> document.getElementById('modalCriterios').classList.remove('active');
+document.getElementById('closeRespaldo').onclick = ()=> document.getElementById('modalRespaldo').classList.remove('active');
+document.getElementById('closePenalidadModal').onclick = ()=> document.getElementById('modalPenalidad').classList.remove('active');
+
+function abrirCriterios(persona){
+  currentCriteriosPersona = persona;
+  document.getElementById('modalTitle').textContent = 'Criterios — ' + persona;
+  document.getElementById('criteriosText').value = people.find(p=>p.persona===persona).criterios_evaluacion || "";
+  document.getElementById('modalCriterios').classList.add('active');
+}
+
+function saveCriterios(){
+  const p = people.find(p=>p.persona===currentCriteriosPersona);
+  p.criterios_evaluacion = document.getElementById('criteriosText').value;
+  dirty = true;
+  document.getElementById('savebar').style.display = 'flex';
+  document.getElementById('modalCriterios').classList.remove('active');
+}
+
+function abrirRespaldo(personaIdx, kpiIdx, mes){
+  currentRespaldoKPI = {personaIdx, kpiIdx};
+  currentRespaldoMes = mes;
+  const k = people[personaIdx].kpis[kpiIdx];
+  const mesNombre = {abril:'ABRIL', mayo:'MAYO', junio:'JUNIO'}[mes];
+  document.getElementById('respaldoTitle').textContent = k.kpi.substring(0,35) + ' — ' + mesNombre;
+  const respaldo = k['respaldo_'+mes] || "";
+  document.getElementById('respaldoText').value = respaldo;
+  
+  if(respaldo && respaldo.startsWith('http')){
+    document.getElementById('respaldoView').style.display = 'block';
+    document.getElementById('respaldoLink').href = respaldo;
+    document.getElementById('respaldoLink').textContent = respaldo.substring(0,50) + '...';
+  } else {
+    document.getElementById('respaldoView').style.display = 'none';
+  }
+  
+  document.getElementById('modalRespaldo').classList.add('active');
+}
+
+function saveRespaldo(){
+  const {personaIdx, kpiIdx} = currentRespaldoKPI;
+  people[personaIdx].kpis[kpiIdx]['respaldo_'+currentRespaldoMes] = document.getElementById('respaldoText').value;
+  dirty = true;
+  document.getElementById('savebar').style.display = 'flex';
+  document.getElementById('modalRespaldo').classList.remove('active');
+}
+
+function toggleCriterios(persona){
+  criteriosExpandido[persona] = !criteriosExpandido[persona];
+  const box = document.getElementById('criterios-' + persona);
+  if(box){
+    if(criteriosExpandido[persona]){
+      box.classList.remove('collapsed');
+    } else {
+      box.classList.add('collapsed');
+    }
+  }
+}
+
+document.getElementById('btnPenalidad').onclick = ()=>{
+  document.getElementById('castigoGlobal').value = castigoGlobal;
+  document.getElementById('modalPenalidad').classList.add('active');
+};
+
+function savePenalidadGlobal(){
+  castigoGlobal = parseFloat(document.getElementById('castigoGlobal').value) || 0;
+  people.forEach((p,i) => recomputePersona(p, i));
+  dirty = true;
+  document.getElementById('savebar').style.display = 'flex';
+  document.getElementById('modalPenalidad').classList.remove('active');
+  renderAll();
+}
 
 const nav = document.getElementById('nav');
+const menuToggle = document.getElementById('menuToggle');
+menuToggle.onclick = ()=>{ nav.classList.toggle('active'); };
+
 const navTop = document.createElement('div');
 navTop.innerHTML = '<div class="navlabel">Resumen</div>' +
   '<div class="navitem active" data-target="overview">Cierre Q2 — Todos <span class="dot ok"></span></div>' +
-  '<div class="navitem" data-target="graficos">Gráficos gerenciales</div>' +
-  '<div class="navitem" data-target="pagos">Resumen de pagos (RRHH)</div>' +
-  '<div class="navlabel" style="margin-top:14px;">Por responsable (editable)</div>' +
+  '<div class="navitem" data-target="graficos">Gráficos</div>' +
+  '<div class="navitem" data-target="pagos">Pagos (RRHH)</div>' +
+  '<div class="navlabel" style="margin-top:10px;">Por responsable</div>' +
   people.map((p,i)=>`<div class="navitem" data-target="p${i}">${p.persona}<span class="dot ${estadoDot(p.estado)}"></span></div>`).join('');
 nav.insertBefore(navTop, nav.querySelector('.navfoot'));
 
@@ -169,27 +2763,32 @@ const views = document.getElementById('views');
 
 function renderOverview(){
   const totalBono = people.reduce((s,p)=>s+p.bono,0);
+  const totalPenalidad = people.reduce((s,p)=>s+p.castigo_monto,0);
   const avgLogrado = people.reduce((s,p)=>s+p.logrado,0)/people.length;
   const nOk = people.filter(p=>p.estado.indexOf('REVISAR')<0).length;
   return `
   <div class="kpi-row">
-    <div class="kpi"><div class="label">Personas evaluadas</div><div class="value">${people.length}</div><div class="sub">${nOk} completas, ${people.length-nOk} con pendientes</div></div>
-    <div class="kpi"><div class="label">% Logrado promedio</div><div class="value">${pct(avgLogrado)}</div><div class="sub">Ponderado por persona</div></div>
-    <div class="kpi"><div class="label">Bono total estimado Q2</div><div class="value" style="font-size:19px;">${gs(totalBono)}</div><div class="sub">Se recalcula con tus cambios</div></div>
-    <div class="kpi"><div class="label">Fórmula</div><div class="value" style="font-size:15px;">Sal.×3×10%×%Log.</div><div class="sub">Tope 100% por KPI</div></div>
+    <div class="kpi"><div class="label">Personas</div><div class="value">${people.length}</div><div class="note">${nOk} OK</div></div>
+    <div class="kpi"><div class="label">% Logrado</div><div class="value">${pct(avgLogrado)}</div><div class="note">Promedio</div></div>
+    <div class="kpi"><div class="label">Bono (neto)</div><div class="value" style="font-size:16px;">${gs(totalBono)}</div></div>
+    <div class="kpi"><div class="label">Penalidades</div><div class="value" style="font-size:16px;color:var(--alto);">-${gs(totalPenalidad)}</div></div>
   </div>
   <div class="card">
-  <h3>Resultado por responsable</h3>
+  <h3>Resumen por responsable</h3>
+  <div class="table-wrapper">
   <table>
-  <tr><th>Área</th><th>Responsable</th><th>% Peso resuelto</th><th>% Logrado</th><th>Bono estimado</th><th>Estado</th></tr>
-  ${people.map(p=>`<tr>
-    <td>${p.area}</td><td>${p.persona}</td>
-    <td>${pct(p.peso_resuelto)}</td>
+  <tr><th>Responsable</th><th>Salario</th><th>% Log.</th><th>Bono sin castigo</th><th>Penalidad</th><th>Bono final</th><th>Est.</th></tr>
+  ${people.map((p,i)=>`<tr>
+    <td>${p.persona}</td>
+    <td id="sal-overview-${i}">${salariesHidden ? '•••••' : gs(p.salario)}</td>
     <td><span class="badge ${badgeClass(p.logrado)}">${pct(p.logrado)}</span></td>
-    <td>${gs(p.bono)}</td>
-    <td class="note">${p.estado}</td>
+    <td>${gs(p.bono_sin_castigo)}</td>
+    <td style="color:var(--alto);font-weight:600;">${p.castigo_monto>0 ? '-'+gs(p.castigo_monto) : '—'}</td>
+    <td style="font-weight:600;">${gs(p.bono)}</td>
+    <td class="note">${p.estado.substring(0,10)}</td>
   </tr>`).join('')}
   </table>
+  </div>
   </div>`;
 }
 
@@ -198,20 +2797,18 @@ function renderGraficos(){
   return { html: `
   <div class="card">
     <h3>% logrado por responsable</h3>
-    <div class="chart-wrap" style="height:${sorted.length*36+60}px;">
-      <canvas id="barLogrado" role="img" aria-label="Gráfico de barras horizontales del porcentaje logrado por cada responsable">
-        ${sorted.map(p=>p.persona+': '+pct(p.logrado)).join(', ')}
-      </canvas>
+    <div class="chart-wrap" style="height:${Math.max(300,sorted.length*28)}px;">
+      <canvas id="barLogrado"></canvas>
     </div>
   </div>
-  <div class="kpi-row" style="grid-template-columns:1fr 1fr;">
+  <div class="kpi-row">
     <div class="card" style="margin-bottom:0;">
-      <h3>Bono estimado por área (Gs.)</h3>
-      <div class="chart-wrap" style="height:320px;"><canvas id="barBono" role="img" aria-label="Bono estimado en guaranies por responsable"></canvas></div>
+      <h3>Bono final (Gs.)</h3>
+      <div class="chart-wrap" style="height:280px;"><canvas id="barBono"></canvas></div>
     </div>
     <div class="card" style="margin-bottom:0;">
-      <h3>Distribución de estado</h3>
-      <div class="chart-wrap" style="height:320px;"><canvas id="donutEstado" role="img" aria-label="Cantidad de responsables OK versus con pendientes"></canvas></div>
+      <h3>Estado</h3>
+      <div class="chart-wrap" style="height:280px;"><canvas id="donutEstado"></canvas></div>
     </div>
   </div>`, sorted };
 }
@@ -222,103 +2819,165 @@ function buildCharts(sorted){
     type: 'bar',
     data: { labels: sorted.map(p=>p.persona),
       datasets: [{ label: '% Logrado', data: sorted.map(p=>Math.round(p.logrado*100)),
-        backgroundColor: sorted.map(p=>barColor(p.logrado)), borderRadius: 4 }] },
+        backgroundColor: sorted.map(p=>p.castigo_monto>0 ? '#FFB74D' : (p.logrado>=0.9 ? '#3C7A57' : p.logrado>=0.6 ? '#B8792E' : '#AA4A3C')), borderRadius: 3 }] },
     options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c)=> c.parsed.x + '%' } } },
+      plugins: { legend: { display: false } },
       scales: { x: { min:0, max:100, ticks: { callback: v=>v+'%' } } } }
   });
   charts.barBono = new Chart(document.getElementById('barBono'), {
     type: 'bar',
     data: { labels: people.map(p=>p.persona),
-      datasets: [{ label: 'Bono (Gs.)', data: people.map(p=>Math.round(p.bono)), backgroundColor: '#2B4570', borderRadius: 4 }] },
-    options: { responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c)=> Math.round(c.parsed.y).toLocaleString('es-PY')+' Gs.' } } },
-      scales: { x: { ticks: { autoSkip: false, maxRotation: 60, font:{size:10} } }, y: { ticks: { callback: v=> (v/1000000)+'M' } } } }
+      datasets: [
+        { label: 'Bono neto', data: people.map(p=>Math.round(p.bono)), backgroundColor: '#2B4570', borderRadius: 3 },
+        { label: 'Penalidad', data: people.map(p=>Math.round(p.castigo_monto)), backgroundColor: '#E65100', borderRadius: 3 }
+      ] },
+    options: { responsive: true, maintainAspectRatio: false, stacked: false,
+      plugins: { legend: { position: 'top', labels: { font: {size:10} } } },
+      scales: { x: { ticks: { autoSkip: true, maxRotation: 45, font:{size:9} } }, y: { ticks: { callback: v=> (v/1000000)+'M' } } } }
   });
-  const nOkChart = people.filter(p=>p.estado.indexOf('REVISAR')<0).length;
-  const nWarn = people.length - nOkChart;
+  const nOk = people.filter(p=>p.estado.indexOf('REVISAR')<0).length;
   charts.donutEstado = new Chart(document.getElementById('donutEstado'), {
     type: 'doughnut',
-    data: { labels: ['OK para evaluar','Con pendientes'], datasets: [{ data: [nOkChart, nWarn], backgroundColor: ['#3C7A57','#B8792E'] }] },
-    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: {size:12} } } } }
+    data: { labels: ['OK','Revisar'], datasets: [{ data: [nOk, people.length-nOk], backgroundColor: ['#3C7A57','#B8792E'] }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { font: {size:10} } } } }
   });
+}
+
+function renderPagos(){
+  const fecha = new Date().toLocaleDateString('es-PY', {year:'numeric', month:'short', day:'numeric'});
+  const totalNeto = people.reduce((s,p)=>s+p.bono,0);
+  const totalPenalidades = people.reduce((s,p)=>s+p.castigo_monto,0);
+  const totalSalarios = people.reduce((s,p)=>s+p.salario,0);
+  return `
+  <div class="card">
+    <h3>Bonificación Q2 a pagar — Resumen RRHH</h3>
+    <p class="note">Generado ${fecha}. Incluye castigos por atraso (${castigoGlobal}%).</p>
+    <div class="table-wrapper">
+    <table>
+      <tr><th>Responsable</th><th>Salario</th><th>% Log.</th><th>Bono calc.</th><th>Penalidad</th><th>PAGAR</th></tr>
+      ${people.map((p,i)=>`<tr>
+        <td>${p.persona}</td>
+        <td id="sal-pagos-${i}">${salariesHidden ? '•••••' : gs(p.salario)}</td>
+        <td>${pct(p.logrado)}</td>
+        <td>${gs(p.bono_sin_castigo)}</td>
+        <td>${p.castigo_monto>0 ? '<span class="badge b-castigo">-'+gs(p.castigo_monto)+'</span>' : '—'}</td>
+        <td style="font-weight:600;">${gs(p.bono)}</td>
+      </tr>`).join('')}
+      <tr style="background:#F5EBDB;font-weight:600;">
+        <td>TOTALES Q2</td>
+        <td>${salariesHidden ? '•••••' : gs(totalSalarios)}</td>
+        <td>—</td>
+        <td>${gs(people.reduce((s,p)=>s+p.bono_sin_castigo,0))}</td>
+        <td style="color:var(--alto);">-${gs(totalPenalidades)}</td>
+        <td style="font-size:12px;">${gs(totalNeto)}</td>
+      </tr>
+    </table>
+    </div>
+    <button class="printbtn" id="btnPrintPagos" style="width:100%;margin-top:12px;">Imprimir resumen</button>
+  </div>`;
 }
 
 function renderPersona(p, i){
   const isPct = k => (k.esFraccionDirecta || k.meta!==null);
-  const monthCell = (k, ki, field, val) => {
-    const shown = (val===null || val===undefined) ? '' : (isPct(k) ? (val*100).toFixed(2) : val);
-    return `<input class="editnum" type="number" step="0.01" data-p="${i}" data-k="${ki}" data-field="${field}" value="${shown}">${isPct(k) ? ' %' : ''}`;
+  
+  const withPeso = []; const noPeso = [];
+  let totalPesoLogrado = 0;
+  let pesoAsignado = 0;
+  
+  const rowHtml = (k, ki) => {
+    const cumpl = k.cumplimiento!==null ? k.cumplimiento : 0;
+    const pesoLogrado = (k.peso && !k.sinPeso) ? (k.peso * cumpl) : 0;
+    totalPesoLogrado += pesoLogrado;
+    if(!k.sinPeso && k.peso) pesoAsignado += k.peso;
+    
+    const monthCell = (mes, val) => {
+      const shown = (val===null || val===undefined) ? '' : (isPct ? (val*100).toFixed(2) : val);
+      return shown;
+    };
+    
+    return `<tr${k.sinPeso || !k.peso ? ' style="opacity:.7;"' : ''}>
+      <td style="font-size:10px;">${k.kpi}</td>
+      <td>${!k.peso ? '—' : pct(k.peso)}</td>
+      <td><input class="editnum" type="number" step="0.01" data-p="${i}" data-k="${ki}" data-field="meta" value="${k.meta!==null ? (k.meta*100).toFixed(1) : ''}" title="Meta"></td>
+      
+      <td style="border-left:2px solid #ddd;">
+        <input class="editnum" type="number" step="0.01" data-p="${i}" data-k="${ki}" data-field="abril" value="${monthCell('abril',k.abril)}" title="Valor"><br>
+        <input class="editdate" type="date" data-p="${i}" data-k="${ki}" data-field="fecha_abril" value="${k.fecha_entrega_abril ? k.fecha_entrega_abril.split('/').reverse().join('-') : ''}" title="Ent."><br>
+        <button class="btn-small" onclick="abrirRespaldo(${i},${ki},'abril')">📎</button>
+        ${k.respaldo_abril ? '<span class="respaldo-link" onclick="event.stopPropagation();window.open(\''+k.respaldo_abril+'\')">🔗</span>' : ''}
+        ${k.atrasado_abril ? '<span class="badge b-castigo" style="font-size:8px;">⚠️</span>' : '<span class="badge b-ok" style="font-size:8px;">✓</span>'}
+      </td>
+      
+      <td style="border-left:2px solid #ddd;">
+        <input class="editnum" type="number" step="0.01" data-p="${i}" data-k="${ki}" data-field="mayo" value="${monthCell('mayo',k.mayo)}" title="Valor"><br>
+        <input class="editdate" type="date" data-p="${i}" data-k="${ki}" data-field="fecha_mayo" value="${k.fecha_entrega_mayo ? k.fecha_entrega_mayo.split('/').reverse().join('-') : ''}" title="Ent."><br>
+        <button class="btn-small" onclick="abrirRespaldo(${i},${ki},'mayo')">📎</button>
+        ${k.respaldo_mayo ? '<span class="respaldo-link" onclick="event.stopPropagation();window.open(\''+k.respaldo_mayo+'\')">🔗</span>' : ''}
+        ${k.atrasado_mayo ? '<span class="badge b-castigo" style="font-size:8px;">⚠️</span>' : '<span class="badge b-ok" style="font-size:8px;">✓</span>'}
+      </td>
+      
+      <td style="border-left:2px solid #ddd;">
+        <input class="editnum" type="number" step="0.01" data-p="${i}" data-k="${ki}" data-field="junio" value="${monthCell('junio',k.junio)}" title="Valor"><br>
+        <input class="editdate" type="date" data-p="${i}" data-k="${ki}" data-field="fecha_junio" value="${k.fecha_entrega_junio ? k.fecha_entrega_junio.split('/').reverse().join('-') : ''}" title="Ent."><br>
+        <button class="btn-small" onclick="abrirRespaldo(${i},${ki},'junio')">📎</button>
+        ${k.respaldo_junio ? '<span class="respaldo-link" onclick="event.stopPropagation();window.open(\''+k.respaldo_junio+'\')">🔗</span>' : ''}
+        ${k.atrasado_junio ? '<span class="badge b-castigo" style="font-size:8px;">⚠️</span>' : '<span class="badge b-ok" style="font-size:8px;">✓</span>'}
+      </td>
+      
+      <td><span class="badge ${badgeClass(cumpl)}" style="font-size:10px;">${pct(cumpl)}</span></td>
+      <td style="color:var(--navy);font-weight:600;">${!k.peso || k.sinPeso ? '—' : pct(pesoLogrado)}</td>
+    </tr>`;
   };
-  const rowHtml = (k, ki) => `<tr${k.sinPeso ? ' style="opacity:.75;"' : ''}>
-    <td>${k.kpi}</td>
-    <td>${k.sinPeso ? '<span class="note">— sin peso</span>' : pct(k.peso)}</td>
-    <td><input class="editnum" type="number" step="0.01" data-p="${i}" data-k="${ki}" data-field="meta" value="${k.meta!==null ? (k.meta*100).toFixed(2) : ''}"> %</td>
-    <td>${monthCell(k, ki, 'abril', k.abril)}</td>
-    <td>${monthCell(k, ki, 'mayo', k.mayo)}</td>
-    <td>${monthCell(k, ki, 'junio', k.junio)}</td>
-    <td><span class="badge ${badgeClass(k.cumplimiento)}" id="badge-${i}-${ki}">${k.cumplimiento!==null ? pct(k.cumplimiento) : 'Pendiente'}</span></td>
-    <td class="note">${k.nota||''}</td>
+  
+  p.kpis.forEach((k,ki)=>{ (k.sinPeso || !k.peso ? noPeso : withPeso).push({html:rowHtml(k,ki), k}); });
+  
+  const tableHead = `<tr>
+    <th>KPI</th><th>%</th><th>Meta</th>
+    <th colspan="3" style="text-align:center;border-left:2px solid #555;">ABRIL — MAYO — JUNIO</th>
+    <th>Cumpl.</th><th>Peso Log.</th>
   </tr>`;
-
-  const withPeso = [];
-  const noPeso = [];
-  p.kpis.forEach((k,ki)=>{ (k.sinPeso ? noPeso : withPeso).push(rowHtml(k,ki)); });
-
-  const tableHead = `<tr><th>KPI</th><th>Peso</th><th>Meta</th><th>Abril</th><th>Mayo</th><th>Junio</th><th>Cumplimiento</th><th>Nota</th></tr>`;
-
+  
+  const criteriosHtml = p.criterios_evaluacion ? `
+  <div class="criterios-box collapsed" id="criterios-${p.persona}" onclick="toggleCriterios('${p.persona}')">
+    <div class="criterios-header">
+      <button class="btn-toggle">${criteriosExpandido[p.persona] ? '▼' : '▶'}</button>
+      <div style="flex:1;">
+        <strong>📋 CRITERIOS</strong>
+        <p class="note" style="margin:2px 0;">Click para expandir — ✏️ para editar</p>
+      </div>
+      <button class="btn-edit" onclick="event.stopPropagation();abrirCriterios('${p.persona}')">✏️</button>
+    </div>
+    <div class="criterios-content">${p.criterios_evaluacion.split('\n').join('<br/>')}</div>
+  </div>` : '';
+  
   return `
   <div class="person-header">
     <div><div class="name">${p.persona}</div><div class="area">${p.area}</div></div>
-    <div style="text-align:right;">
-      <div class="bignum" id="bignum-${i}">${pct(p.logrado)}</div>
-      <div class="note" id="subnum-${i}">logrado sobre ${pct(p.peso_resuelto)} del peso resuelto</div>
+  </div>
+  ${criteriosHtml}
+  <div class="kpi-row">
+    <div class="kpi"><div class="label">Salario</div><div class="value" style="font-size:14px;" id="sal-${i}">${salariesHidden ? '••••••••' : gs(p.salario)}</div></div>
+    <div class="kpi"><div class="label">Peso Logrado</div><div class="value" style="font-size:16px;color:var(--navy);">${pct(totalPesoLogrado)}</div><div class="note">de ${pct(pesoAsignado)}</div></div>
+    <div class="kpi"><div class="label">% Final</div><div class="value" style="font-size:14px;">${pct(p.logrado)}</div></div>
+    <div class="kpi"><div class="label">Bono Q2</div><div class="value" style="font-size:14px;">${gs(p.bono)}</div></div>
+  </div>
+  <div class="bono-comp">
+    <div><strong>Sin castigo:</strong> ${gs(p.bono_sin_castigo)}</div>
+    <div><strong>Penalidad ${castigoGlobal}%:</strong> ${p.castigo_monto>0 ? '-'+gs(p.castigo_monto) : '—'}</div>
+    <div><strong>BONO FINAL:</strong> ${gs(p.bono)}</div>
+    <div><strong>Estado:</strong> ${p.estado}</div>
+  </div>
+  <div class="card">
+    <h3>KPIs con Peso</h3>
+    <div class="table-wrapper"><table>${tableHead}${withPeso.map(x=>x.html).join('')}</table></div>
+    <div style="margin-top:12px;padding:10px;background:#F5EBDB;border-radius:4px;font-weight:600;">
+      <span style="color:var(--navy);">TOTAL PESO LOGRADO: ${pct(totalPesoLogrado)} de ${pct(pesoAsignado)}</span>
+      <br><span style="font-size:11px;color:${totalPesoLogrado >= pesoAsignado ? 'var(--bajo)' : 'var(--alto)'};">
+      ${totalPesoLogrado >= pesoAsignado ? '✓ Completó la asignación' : '⚠️ Falta ' + pct(pesoAsignado - totalPesoLogrado)}
+      </span>
     </div>
   </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="label">Salario mensual</div><div class="value" style="font-size:18px;" id="salcard-${i}">${salariesHidden ? '••••••••' : gs(p.salario)}</div></div>
-    <div class="kpi"><div class="label">Bono Q2 estimado</div><div class="value" style="font-size:18px;" id="bono-${i}">${gs(p.bono)}</div></div>
-    <div class="kpi"><div class="label">Peso pendiente</div><div class="value" style="font-size:18px;" id="pend-${i}">${pct(p.peso_pendiente)}</div></div>
-    <div class="kpi"><div class="label">Estado</div><div class="value" style="font-size:14px;" id="estado-${i}">${p.estado}</div></div>
-  </div>
-  <div class="card">
-    <h3>KPIs con peso — cuentan para el % logrado y el bono</h3>
-    <table>
-      ${tableHead}
-      ${withPeso.join('')}
-    </table>
-  </div>
-  <div class="card">
-    <h3>Tareas de seguimiento — solo referencia, no pesan en el cálculo</h3>
-    <table>
-      ${tableHead}
-      ${noPeso.length ? noPeso.join('') : '<tr><td colspan="8" class="note">Sin tareas de seguimiento registradas.</td></tr>'}
-    </table>
-  </div>`;
-}
-
-function renderPagos(){
-  const fecha = new Date().toLocaleDateString('es-PY', {year:'numeric', month:'long', day:'numeric'});
-  return `
-  <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-    <div class="note">Este resumen no muestra salarios — solo el monto a pagar por persona. Listo para imprimir o pasar a RRHH.</div>
-    <button class="printbtn" id="btnPrintPagos">Imprimir resumen de pagos</button>
-  </div>
-  <div class="card">
-    <h3>Holding Annahas — Bonificación Q2 2026 a pagar por responsable</h3>
-    <p class="note" style="margin:-4px 0 14px;">Generado el ${fecha}. Fórmula: salario mensual × 3 × 10% × % logrado.</p>
-    <table>
-      <tr><th>Área</th><th>Responsable</th><th>% Logrado</th><th>Estado</th><th>Monto a pagar</th></tr>
-      ${people.map(p=>`<tr>
-        <td>${p.area}</td><td>${p.persona}</td>
-        <td>${pct(p.logrado)}</td>
-        <td class="note">${p.estado.indexOf('REVISAR')>=0 ? 'Parcial — revisar' : 'Completo'}</td>
-        <td style="font-weight:600;">${gs(p.bono)}</td>
-      </tr>`).join('')}
-      <tr><td colspan="4" style="text-align:right;font-weight:600;">Total a pagar</td>
-          <td style="font-weight:600;">${gs(people.reduce((s,p)=>s+p.bono,0))}</td></tr>
-    </table>
-  </div>`;
+  ${noPeso.length ? `<div class="card"><h3>Tareas sin Peso</h3><div class="table-wrapper"><table>${tableHead}${noPeso.map(x=>x.html).join('')}</table></div></div>` : ''}`;
 }
 
 function renderAll(){
@@ -331,8 +2990,6 @@ function renderAll(){
   attachHandlers();
   charts = {};
   window.__lastSorted = g.sorted;
-  const activeNav = document.querySelector('.navitem.active');
-  if(activeNav && activeNav.dataset.target==='graficos') buildCharts(g.sorted);
 }
 
 function attachHandlers(){
@@ -342,28 +2999,34 @@ function attachHandlers(){
       document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
       item.classList.add('active');
       document.getElementById('view-'+item.dataset.target).classList.add('active');
+      if(window.innerWidth<=768) nav.classList.remove('active');
       if(item.dataset.target==='graficos') buildCharts(window.__lastSorted);
     };
   });
-  const btnPrint = document.getElementById('btnPrintPagos');
-  if(btnPrint) btnPrint.onclick = ()=>{
-    document.querySelectorAll('.view').forEach(v=>v.classList.remove('print-active'));
-    document.getElementById('view-pagos').classList.add('print-active');
-    window.print();
-  };
-  document.querySelectorAll('.editnum').forEach(inp=>{
+  
+  document.querySelectorAll('.editnum, .editdate').forEach(inp=>{
     inp.onchange = (e)=>{
       const pi = +e.target.dataset.p, ki = +e.target.dataset.k, field = e.target.dataset.field;
       const p = people[pi], k = p.kpis[ki];
-      const raw = e.target.value.trim();
-      const v = raw==='' ? null : parseFloat(raw);
-      if(v!==null && isNaN(v)) return;
       const isPct = (k.esFraccionDirecta || k.meta!==null);
-      if(field==='meta') k.meta = (v===null) ? null : v/100;
-      if(field==='abril') k.abril = (v===null) ? null : (isPct ? v/100 : v);
-      if(field==='mayo') k.mayo = (v===null) ? null : (isPct ? v/100 : v);
-      if(field==='junio') k.junio = (v===null) ? null : (isPct ? v/100 : v);
-      recomputePersona(p);
+      
+      if(field.startsWith('fecha_')){
+        const mes = field.split('_')[1];
+        if(e.target.value){
+          const [y,m,d] = e.target.value.split('-');
+          k['fecha_entrega_'+mes] = `${d}/${m}/${y}`;
+        } else {
+          k['fecha_entrega_'+mes] = "";
+        }
+      } else {
+        const raw = e.target.value.trim();
+        const v = raw==='' ? null : parseFloat(raw);
+        if(v!==null && isNaN(v)) return;
+        if(field==='meta') k.meta = (v===null) ? null : v/100;
+        else k[field] = (v===null) ? null : (isPct ? v/100 : v);
+      }
+      
+      recomputePersona(p, pi);
       dirty = true;
       document.getElementById('savebar').style.display = 'flex';
       const wasActive = document.getElementById('view-p'+pi).classList.contains('active');
@@ -374,7 +3037,19 @@ function attachHandlers(){
       attachHandlers();
     };
   });
+  
+  const btnPrint = document.getElementById('btnPrintPagos');
+  if(btnPrint) btnPrint.onclick = ()=>{ document.querySelectorAll('.view').forEach(v=>v.classList.remove('print-active')); document.getElementById('view-pagos').classList.add('print-active'); window.print(); };
 }
+
+document.getElementById('btnHideSalary').onclick = ()=>{
+  salariesHidden = !salariesHidden;
+  document.getElementById('btnHideSalary').textContent = salariesHidden ? '👁️ Mostrar' : '👁️ Ocultar';
+  document.querySelectorAll('[id^="sal-"]').forEach(el=>{
+    const idx = el.id.includes('overview') ? el.id.split('-')[2] : (el.id.includes('pagos') ? el.id.split('-')[2] : el.id.split('-')[1]);
+    el.textContent = salariesHidden ? '•••••••' : gs(people[idx].salario);
+  });
+};
 
 document.getElementById('btnExport').onclick = doExport;
 document.getElementById('btnExport2').onclick = doExport;
@@ -382,34 +3057,23 @@ function doExport(){
   const blob = new Blob([JSON.stringify(people, null, 2)], {type:'application/json'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = url; a.download = 'kpis_q2_actualizado.json';
+  a.href = url; a.download = 'kpis_q2_auditado_final.json';
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   URL.revokeObjectURL(url);
   dirty = false;
   document.getElementById('savebar').style.display = 'none';
 }
+
 document.getElementById('btnImport').onclick = ()=> document.getElementById('fileImport').click();
 document.getElementById('fileImport').onchange = (e)=>{
   const file = e.target.files[0];
   if(!file) return;
   const reader = new FileReader();
   reader.onload = (ev)=>{
-    try{
-      people = JSON.parse(ev.target.result);
-      people.forEach(p=>recomputePersona(p));
-      renderAll();
-    }catch(err){ alert('No pude leer ese archivo. ¿Es el JSON que descargaste desde este mismo dashboard?'); }
+    try{ people = JSON.parse(ev.target.result); people.forEach((p,i)=>recomputePersona(p,i)); renderAll(); }
+    catch(err){ alert('Error al leer.'); }
   };
   reader.readAsText(file);
-};
-
-document.getElementById('btnHideSalary').onclick = ()=>{
-  salariesHidden = !salariesHidden;
-  document.getElementById('btnHideSalary').textContent = salariesHidden ? 'Mostrar salarios' : 'Ocultar salarios';
-  document.querySelectorAll('[id^="salcard-"]').forEach(el=>{
-    const idx = +el.id.split('-')[1];
-    el.textContent = salariesHidden ? '••••••••' : gs(people[idx].salario);
-  });
 };
 
 renderAll();
